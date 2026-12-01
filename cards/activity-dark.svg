@@ -68,12 +68,12 @@
 .bar-2 {
   transform-box: fill-box;
   transform-origin: bottom;
-  animation: barGrow 0.70s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+  animation: barGrow 0.70s cubic-bezier(0.16, 1, 0.3, 1) 0.76s both;
 }
 .bar-3 {
   transform-box: fill-box;
   transform-origin: bottom;
-  animation: barGrow 0.70s cubic-bezier(0.16, 1, 0.3, 1) 0.76s both;
+  animation: barGrow 0.70s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
 }
 .bar-4 {
   transform-box: fill-box;
@@ -158,44 +158,44 @@
 
   <!-- Monthly Bar Chart -->
   <g>
-    <ellipse cx="190" cy="199" rx="32" ry="85.5" fill="url(#peak-glow)" />
-    <!-- Month 1: Dec (6 commits) -->
-    <rect class="bar bar-0" x="44" y="230" width="28" height="26" rx="4" ry="4" fill="#242B35" />
-    <text class="sans label-month" x="58" y="276" fill="#8B949E" font-size="11" text-anchor="middle">Dec</text>
-    <!-- Month 2: Jan (19 commits) -->
-    <rect class="bar bar-1" x="88" y="198" width="28" height="58" rx="4" ry="4" fill="#242B35" />
-    <text class="sans label-month" x="102" y="276" fill="#8B949E" font-size="11" text-anchor="middle">Jan</text>
-    <!-- Month 3: Feb (29 commits) -->
-    <rect class="bar bar-2" x="132" y="174" width="28" height="82" rx="4" ry="4" fill="#242B35" />
-    <text class="sans label-month" x="146" y="276" fill="#8B949E" font-size="11" text-anchor="middle">Feb</text>
-    <!-- Month 4: Mar (42 commits) -->
-    <rect class="bar bar-3" x="176" y="142" width="28" height="114" rx="4" ry="4" fill="#388BFD" />
-    <text class="mono anim-peak-count" x="190" y="134" fill="#388BFD" font-size="11" font-weight="600" text-anchor="middle">42</text>
-    <text class="sans label-month" x="190" y="276" fill="#8B949E" font-size="11" text-anchor="middle">Mar</text>
-    <!-- Month 5: Apr (30 commits) -->
-    <rect class="bar bar-4" x="220" y="172" width="28" height="84" rx="4" ry="4" fill="#242B35" />
-    <text class="sans label-month" x="234" y="276" fill="#8B949E" font-size="11" text-anchor="middle">Apr</text>
-    <!-- Month 6: May (6 commits) -->
-    <rect class="bar bar-5" x="264" y="230" width="28" height="26" rx="4" ry="4" fill="#242B35" />
-    <text class="sans label-month" x="278" y="276" fill="#8B949E" font-size="11" text-anchor="middle">May</text>
-    <!-- Month 7: Jun (12 commits) -->
-    <rect class="bar bar-6" x="308" y="215" width="28" height="41" rx="4" ry="4" fill="#242B35" />
-    <text class="sans label-month" x="322" y="276" fill="#8B949E" font-size="11" text-anchor="middle">Jun</text>
-    <!-- Month 8: Jul (27 commits) -->
-    <rect class="bar bar-7" x="352" y="179" width="28" height="77" rx="4" ry="4" fill="#242B35" />
-    <text class="sans label-month" x="366" y="276" fill="#8B949E" font-size="11" text-anchor="middle">Jul</text>
-    <!-- Month 9: Aug (18 commits) -->
-    <rect class="bar bar-8" x="396" y="201" width="28" height="55" rx="4" ry="4" fill="#242B35" />
-    <text class="sans label-month" x="410" y="276" fill="#8B949E" font-size="11" text-anchor="middle">Aug</text>
-    <!-- Month 10: Sep (38 commits) -->
-    <rect class="bar bar-9" x="440" y="152" width="28" height="104" rx="4" ry="4" fill="#242B35" />
-    <text class="sans label-month" x="454" y="276" fill="#8B949E" font-size="11" text-anchor="middle">Sep</text>
-    <!-- Month 11: Oct (17 commits) -->
-    <rect class="bar bar-10" x="484" y="203" width="28" height="53" rx="4" ry="4" fill="#242B35" />
-    <text class="sans label-month" x="498" y="276" fill="#8B949E" font-size="11" text-anchor="middle">Oct</text>
-    <!-- Month 12: Nov (36 commits) -->
-    <rect class="bar bar-11" x="528" y="157" width="28" height="99" rx="4" ry="4" fill="#484F58" />
-    <text class="sans label-month" x="542" y="276" fill="#8B949E" font-size="11" text-anchor="middle">Nov</text>
+    <ellipse cx="146" cy="199" rx="32" ry="85.5" fill="url(#peak-glow)" />
+    <!-- Month 1: Jan (19 commits) -->
+    <rect class="bar bar-0" x="44" y="198" width="28" height="58" rx="4" ry="4" fill="#242B35" />
+    <text class="sans label-month" x="58" y="276" fill="#8B949E" font-size="11" text-anchor="middle">Jan</text>
+    <!-- Month 2: Feb (29 commits) -->
+    <rect class="bar bar-1" x="88" y="174" width="28" height="82" rx="4" ry="4" fill="#242B35" />
+    <text class="sans label-month" x="102" y="276" fill="#8B949E" font-size="11" text-anchor="middle">Feb</text>
+    <!-- Month 3: Mar (42 commits) -->
+    <rect class="bar bar-2" x="132" y="142" width="28" height="114" rx="4" ry="4" fill="#388BFD" />
+    <text class="mono anim-peak-count" x="146" y="134" fill="#388BFD" font-size="11" font-weight="600" text-anchor="middle">42</text>
+    <text class="sans label-month" x="146" y="276" fill="#8B949E" font-size="11" text-anchor="middle">Mar</text>
+    <!-- Month 4: Apr (30 commits) -->
+    <rect class="bar bar-3" x="176" y="172" width="28" height="84" rx="4" ry="4" fill="#242B35" />
+    <text class="sans label-month" x="190" y="276" fill="#8B949E" font-size="11" text-anchor="middle">Apr</text>
+    <!-- Month 5: May (6 commits) -->
+    <rect class="bar bar-4" x="220" y="230" width="28" height="26" rx="4" ry="4" fill="#242B35" />
+    <text class="sans label-month" x="234" y="276" fill="#8B949E" font-size="11" text-anchor="middle">May</text>
+    <!-- Month 6: Jun (12 commits) -->
+    <rect class="bar bar-5" x="264" y="215" width="28" height="41" rx="4" ry="4" fill="#242B35" />
+    <text class="sans label-month" x="278" y="276" fill="#8B949E" font-size="11" text-anchor="middle">Jun</text>
+    <!-- Month 7: Jul (27 commits) -->
+    <rect class="bar bar-6" x="308" y="179" width="28" height="77" rx="4" ry="4" fill="#242B35" />
+    <text class="sans label-month" x="322" y="276" fill="#8B949E" font-size="11" text-anchor="middle">Jul</text>
+    <!-- Month 8: Aug (18 commits) -->
+    <rect class="bar bar-7" x="352" y="201" width="28" height="55" rx="4" ry="4" fill="#242B35" />
+    <text class="sans label-month" x="366" y="276" fill="#8B949E" font-size="11" text-anchor="middle">Aug</text>
+    <!-- Month 9: Sep (38 commits) -->
+    <rect class="bar bar-8" x="396" y="152" width="28" height="104" rx="4" ry="4" fill="#242B35" />
+    <text class="sans label-month" x="410" y="276" fill="#8B949E" font-size="11" text-anchor="middle">Sep</text>
+    <!-- Month 10: Oct (17 commits) -->
+    <rect class="bar bar-9" x="440" y="203" width="28" height="53" rx="4" ry="4" fill="#242B35" />
+    <text class="sans label-month" x="454" y="276" fill="#8B949E" font-size="11" text-anchor="middle">Oct</text>
+    <!-- Month 11: Nov (36 commits) -->
+    <rect class="bar bar-10" x="484" y="157" width="28" height="99" rx="4" ry="4" fill="#242B35" />
+    <text class="sans label-month" x="498" y="276" fill="#8B949E" font-size="11" text-anchor="middle">Nov</text>
+    <!-- Month 12: Dec (0 commits) -->
+    <rect class="bar bar-11" x="528" y="252" width="28" height="4" rx="4" ry="4" fill="#484F58" />
+    <text class="sans label-month" x="542" y="276" fill="#8B949E" font-size="11" text-anchor="middle">Dec</text>
   </g>
 
   <!-- ══════════════════════════════════════════════════════════════════════════
@@ -221,7 +221,7 @@
     <text x="640" y="176">
       <tspan class="serif" font-size="38" fill="#F0F6FC" font-weight="400">103 </tspan>
       <tspan class="serif" font-size="32" fill="#484F58">/ </tspan>
-      <tspan class="serif" font-size="34" fill="#8B949E" font-style="italic">366</tspan>
+      <tspan class="serif" font-size="34" fill="#8B949E" font-style="italic">367</tspan>
     </text>
     <text x="640" y="198" fill="#8B949E" class="sans" font-size="12">
       days with a commit
