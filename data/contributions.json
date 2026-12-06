@@ -1,9 +1,9 @@
 {
   "username": "Harmitx7",
-  "fetched_at": "2026-12-05T20:05:54.294961Z",
+  "fetched_at": "2026-12-06T02:10:20.322055Z",
   "total_contributions": 280,
   "active_days": 103,
-  "total_calendar_days": 371,
+  "total_calendar_days": 365,
   "current_streak": {
     "days": 0,
     "start": null,
@@ -31,12 +31,6 @@
     "count": 66
   },
   "monthly_totals": [
-    {
-      "key": "2025-11",
-      "label": "Nov",
-      "year": 2025,
-      "count": 0
-    },
     {
       "key": "2025-12",
       "label": "Dec",
@@ -118,43 +112,6 @@
   ],
   "weeks_count": 53,
   "weeks": [
-    [
-      {
-        "date": "2025-11-30",
-        "level": 0,
-        "count": 0
-      },
-      {
-        "date": "2025-12-01",
-        "level": 0,
-        "count": 0
-      },
-      {
-        "date": "2025-12-02",
-        "level": 0,
-        "count": 0
-      },
-      {
-        "date": "2025-12-03",
-        "level": 0,
-        "count": 0
-      },
-      {
-        "date": "2025-12-04",
-        "level": 0,
-        "count": 0
-      },
-      {
-        "date": "2025-12-05",
-        "level": 0,
-        "count": 0
-      },
-      {
-        "date": "2025-12-06",
-        "level": 0,
-        "count": 0
-      }
-    ],
     [
       {
         "date": "2025-12-07",
@@ -2078,44 +2035,22 @@
         "level": 0,
         "count": 0
       }
+    ],
+    [
+      {
+        "date": "2026-12-06",
+        "level": 0,
+        "count": 0
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
     ]
   ],
   "days": [
-    {
-      "date": "2025-11-30",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-12-01",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-12-02",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-12-03",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-12-04",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-12-05",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-12-06",
-      "level": 0,
-      "count": 0
-    },
     {
       "date": "2025-12-07",
       "level": 0,
@@ -3933,6 +3868,11 @@
     },
     {
       "date": "2026-12-05",
+      "level": 0,
+      "count": 0
+    },
+    {
+      "date": "2026-12-06",
       "level": 0,
       "count": 0
     }
