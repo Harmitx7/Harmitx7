@@ -597,9 +597,28 @@ def _project(theme, mobile, key, number, color, title, stack, lines):
     width, height, rail = (390, 178, 73) if mobile else (880, 142, 122)
     ink = "cream" if key == "build" else "rail-ink"
     center = rail // 2
+    # A single light pass under the lettering. The oblique band starts and ends
+    # outside the viewport. Its zero-opacity fallback also covers static exports.
+    band = 170 if mobile else 270
+    index = int(number) - 1
     parts = [
-        f"""<defs><clipPath id="clip-{key}"><rect width="{rail}" height="{height}"/></clipPath></defs>
-    <g clip-path="url(#clip-{key})"><rect id="shimmer-{key}" width="{rail}" height="{height}" fill="var(--{color})"/></g>""",
+        f"""<defs>
+        <clipPath id="clip-{key}"><rect width="{rail}" height="{height}"/></clipPath>
+        <clipPath id="surface-{key}"><rect x="{rail}" width="{width-rail}" height="{height}"/></clipPath>
+        <linearGradient id="gleam-{key}">
+          <stop stop-color="var(--blue)" stop-opacity="0"/>
+          <stop offset=".38" stop-color="var(--blue)" stop-opacity="var(--tint)"/>
+          <stop offset=".56" stop-color="var(--cream)" stop-opacity="var(--glint)"/>
+          <stop offset=".59" stop-color="var(--cream)" stop-opacity="var(--glint)"/>
+          <stop offset=".63" stop-color="var(--blue)" stop-opacity="var(--tint)"/>
+          <stop offset="1" stop-color="var(--blue)" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#clip-{key})"><rect id="shimmer-{key}" width="{rail}" height="{height}" fill="var(--{color})"/></g>
+      <g clip-path="url(#surface-{key})">
+      <g class="sheen" opacity="0" style="--i:{index};--start:{rail-band}px;--end:{width+80}px">
+        <rect width="{band}" height="{height}" transform="skewX(-20)" fill="url(#gleam-{key})"/>
+      </g></g>""",
         label(center, 88 if mobile else 83, number, 52 if mobile else 78, ink, "display", "middle"),
         label(
             center,
@@ -611,7 +630,7 @@ def _project(theme, mobile, key, number, color, title, stack, lines):
         ),
     ]
     # The numbered rail anchors the description and remains visible on every frame.
-    parts.append(f'<g class="entry" style="--i:{int(number)-1}">')
+    parts.append(f'<g class="entry" style="--i:{index}">')
     left = rail + (16 if mobile else 32)
     parts.append(
         label(

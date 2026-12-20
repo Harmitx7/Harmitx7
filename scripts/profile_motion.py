@@ -32,7 +32,24 @@ SCENES = {
     }
     """,
     "project": """
+    :root {
+      --sweep-time: 900ms;
+      --sweep-curve: cubic-bezier(.32,0,.28,1);
+      --glint: .17;
+      --tint: .105;
+    }
+    :root.dark { --glint: .16; --tint: .13 }
     @keyframes index-entry { from { transform: translateX(-14px); opacity: .72 } }
+    @keyframes shimmer {
+      from { transform: translateX(var(--start)) }
+      to { transform: translateX(var(--end)) }
+    }
+    .sheen {
+      transform: translateX(var(--end));
+      opacity: 1;
+      animation: shimmer var(--sweep-time) var(--sweep-curve)
+        calc(var(--project-start) + var(--move-time) + var(--i) * var(--beat)) backwards;
+    }
     .entry {
       animation: index-entry var(--move-time) var(--enter)
         calc(var(--project-start) + var(--i) * var(--beat)) backwards;
