@@ -11,7 +11,7 @@
  * axes: light/serif/blue · posture: full palette · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: R, composed separate narrow layouts for the biography and project descriptions */
 /* Hallmark · waive 44c · 492px cover at 880px · GitHub visitors can open tribunal-kit in the first screen. */
-/* Hallmark · waive 59 · 16px between images · The local preview follows the spacing of GitHub README paragraphs. */
+/* Hallmark · waive 59 · 16px painted dividers · The local preview follows the spacing of GitHub README paragraphs. */
 /* Hallmark · waive 77 · three linked project rows · Each repository has an independent link in the GitHub index. */
     :root {
       --bg: #0d1117;
@@ -36,7 +36,8 @@
     a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
     a:active, button:active { opacity: .8; }
     button:disabled { cursor: default; opacity: .6; }
-    section { margin-bottom: 16px; }
+    section + section::before { content: ""; display: block; height: 16px; background: url("../assets/maiolica.svg") center / 100% 100% no-repeat; }
+    section:last-of-type { margin-bottom: 16px; }
     section a, picture, img { display: block; width: 100%; }
     section a:hover { outline: 2px solid var(--accent); outline-offset: 2px; }
     footer a { display: inline-flex; min-height: 44px; align-items: center; }
