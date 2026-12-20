@@ -97,7 +97,7 @@ def generate_halftone_matrix_paths(
         sw, col, cls_name = styles[t]
         d_str = "".join([f"M{x} {y}h0" for x, y in pts])
         paths.append(
-            f'<path class="{cls_name}" d="{d_str}" stroke="{col}" stroke-width="{sw}" stroke-linecap="round" fill="none"/>'
+            f'<path class="{cls_name}" style="--i:{t}" d="{d_str}" stroke="{col}" stroke-width="{sw}" stroke-linecap="round" fill="none"/>'
         )
 
     return "\n    ".join(paths)
@@ -126,10 +126,26 @@ def render_hero_svg(
     <circle cx="180" cy="180" r="180" fill="var(--yellow)"/>
     <g id="halftone-matrix" clip-path="url(#plate)"><g transform="scale(6)">{matrix}</g></g></g>"""
     ]
-    for word, baseline in zip(("Harmit", "Kalal"), (96, 159) if mobile else (142, 251)):
-        parts.append(
-            label(pad - 3, baseline, word, 71 if mobile else 136, "cream", "display imprint")
+    # The fixed masks isolate each moving line without moving the link or biography.
+    baselines = (96, 159) if mobile else (142, 251)
+    upper = 0
+    for i, (word, baseline) in enumerate(zip(("Harmit", "Kalal"), baselines)):
+        lower = baseline + (6 if mobile else 8)
+        line = label(
+            pad - 3,
+            baseline,
+            word,
+            71 if mobile else 136,
+            "cream",
+            "display name",
+            attrs=f'style="--i:{i}"',
         )
+        parts.append(
+            f'<defs><clipPath id="line-{i}"><rect y="{upper}" width="{width}" '
+            f'height="{lower-upper}"/></clipPath></defs>'
+            f'<g clip-path="url(#line-{i})">{line}</g>'
+        )
+        upper = lower
     parts.append(
         label(
             pad,
@@ -193,6 +209,7 @@ def render_hero_svg(
         height,
         "Harmit Kalal — Fullstack Engineer & Systems Architect",
         "".join(parts),
+        scene="cover",
         paper="cover",
         fonts=("serif",),
     )

@@ -123,9 +123,10 @@ def render_monthly_activity_svg(
         x = round(pad + (i + 0.5) * pitch, 1)
         h = round(m["count"] / max(stats["peak_count"], 1) * (94 if mobile else 104), 2)
         color = "peak" if m["is_peak"] else "ink"
-        parts.append(
-            f'<rect class="imprint" x="{x-bar/2}" y="{base-h}" width="{bar}" height="{h}" fill="var(--{color})"/>'
-        )
+        if h:
+            parts.append(
+                f'<rect class="bar" style="--i:{i}" x="{x-bar/2}" y="{base-h}" width="{bar}" height="{h}" fill="var(--{color})"/>'
+            )
         parts.append(
             label(x, base - h - 8, m["count"], 14 if mobile else 17, color, anchor="middle")
         )
@@ -159,6 +160,7 @@ def render_monthly_activity_svg(
         height,
         headline + " / The last 12 months on GitHub",
         "".join(parts),
+        scene="activity",
         static=is_static,
     )
 

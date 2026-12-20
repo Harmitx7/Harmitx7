@@ -96,21 +96,32 @@ def render_contribution_calendar_svg(
             anchor="start" if mobile else "end",
         ),
     ]
-    paths = [[] for _ in range(5)]
+    # Keep the grid still. Group the ink into four-week windows instead of
+    # animating 365 nodes. Empty windows retain their place on the time axis.
+    idle = []
+    windows = {}
     for col, week in enumerate(data["weeks"]):
         for row, day in enumerate(week):
             if day is None:
                 continue
+            dot = f"M{col} {row}h0"
             level = day.get("level", 0)
-            paths[level if level in range(5) else 0].append(f"M{col} {row}h0")
+            if level not in (1, 2, 3, 4):
+                idle.append(dot)
+                continue
+            group = windows.setdefault(col // 4, {})
+            group.setdefault(level, []).append(dot)
     parts.append(
-        f'<g class="imprint"><g transform="translate({pad+step/2:.2f} {top}) scale({step:.5f})" stroke-linecap="round">'
+        f'<g transform="translate({pad+step/2:.2f} {top}) scale({step:.5f})" '
+        f'stroke-linecap="round" stroke-width=".85" fill="none">'
+        f'<path d="{"".join(idle)}" stroke="var(--level0)" stroke-width=".59"/>'
     )
-    for level, path in enumerate(paths):
-        parts.append(
-            f'<path d="{"".join(path)}" stroke="var(--level{level})" stroke-width="{.59 if not level else .85}"/>'
-        )
-    parts.append("</g></g>")
+    for index, levels in windows.items():
+        parts.append(f'<g class="weeks" style="--i:{index}">')
+        for level, dots in levels.items():
+            parts.append(f'<path d="{"".join(dots)}" stroke="var(--level{level})"/>')
+        parts.append("</g>")
+    parts.append("</g>")
     # Label from right to left so a short first month never crowds the next.
     limit = width - pad + 1
     for col, month in reversed(data["month_positions"]):
@@ -131,6 +142,7 @@ def render_contribution_calendar_svg(
         height,
         "Every day, in blue / 53 weeks / REFRESHED DAILY",
         "".join(parts),
+        scene="calendar",
         static=is_static,
     )
 

@@ -5,15 +5,10 @@ import os
 from html import escape
 from pathlib import Path
 
+from scripts.profile_motion import motion_css
+
 ROOT = Path(__file__).resolve().parents[1]
 STYLE = (ROOT / "design/profile.css").read_text(encoding="utf-8")
-MOTION = """
-@keyframes imprint { from { opacity: .64; transform: translateY(3px) } }
-@media (prefers-reduced-motion: no-preference) {
-  .imprint { animation: imprint 420ms cubic-bezier(.16,1,.3,1) }
-}
-@media (prefers-reduced-motion: reduce) { .imprint { animation: none } }
-"""
 
 
 def label(x, y, value, size=16, color="ink", face="", anchor="start", attrs=""):
@@ -23,7 +18,18 @@ def label(x, y, value, size=16, color="ink", face="", anchor="start", attrs=""):
     )
 
 
-def svg(theme, width, height, title, body, *, paper="paper", static=None, fonts=("serif", "geist")):
+def svg(
+    theme,
+    width,
+    height,
+    title,
+    body,
+    *,
+    scene=None,
+    paper="paper",
+    static=None,
+    fonts=("serif", "geist"),
+):
     if static is None:
         static = os.getenv("STATIC") == "1"
     faces = []
@@ -35,7 +41,7 @@ def svg(theme, width, height, title, body, *, paper="paper", static=None, fonts=
         )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" class="{theme}" role="img">
 <title>{escape(title)}</title>
-<style>{STYLE}{''.join(faces)}{'' if static else MOTION}</style>
+<style>{STYLE}{''.join(faces)}{motion_css(scene, static)}</style>
 <rect width="100%" height="100%" fill="var(--{paper})"/>
 {body}
 </svg>"""

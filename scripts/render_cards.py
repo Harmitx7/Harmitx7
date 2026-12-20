@@ -610,6 +610,8 @@ def _project(theme, mobile, key, number, color, title, stack, lines):
             anchor="middle",
         ),
     ]
+    # The numbered rail anchors the description and remains visible on every frame.
+    parts.append(f'<g class="entry" style="--i:{int(number)-1}">')
     left = rail + (16 if mobile else 32)
     parts.append(
         label(
@@ -629,7 +631,10 @@ def _project(theme, mobile, key, number, color, title, stack, lines):
                 left if mobile else 488, (87 if mobile else 65) + i * 24, line, 16 if mobile else 18
             )
         )
-    return svg(theme, width, height, title + " / " + " ".join(lines), "".join(parts))
+    parts.append("</g>")
+    return svg(
+        theme, width, height, title + " / " + " ".join(lines), "".join(parts), scene="project"
+    )
 
 
 def render_tile_build(theme: str = "light", *, mobile=False) -> str:
