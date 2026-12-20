@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 142" class="light" role="img">
 <title>ClashVision &amp; F1 / Real-time tactical battle prediction and high-frequency lap simulation.</title>
 <style>/* Hallmark · shape: Index · genre: editorial · theme: brand · redesign: full
- * paper: #F3F3F0 · accent: #244DFF · display: Instrument Serif · body: Geist · hero: Cover · nav: GitHub · footer: Colophon · signature: portrait and calendar in halftone
+ * paper: #FAF8EF · accent: #244DFF · display: Instrument Serif · body: Geist · hero: Cover · nav: GitHub · footer: Colophon · signature: portrait and calendar in halftone
  * axes: light/serif/blue · posture: full palette · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: R, composed separate narrow layouts for the biography and project descriptions */
 :root {
-  --paper: #F3F3F0;
+  --paper: #FAF8EF;
   --ink: #151515;
   --muted: #454748;
   --rule: #B6BDC8;
@@ -14,6 +14,10 @@
   --rail-ink: #151515;
   --yellow: #FDCA17;
   --cover: #1D40CE;
+  --cobalt: #16377A;
+  --glaze: #628DD1;
+  --ivory: #FFFBEA;
+  --gold: #F5C34F;
   --cream: #FFFDF3;
   --print: #101A44;
   --peak: #315BFF;
@@ -26,7 +30,7 @@
   --sans: Geist, Arial, "Liberation Sans", sans-serif;
 }
 :root.dark {
-  --paper: #0D1117;
+  --paper: #0D1527;
   --ink: #F0F6FC;
   --muted: #BBC6D3;
   --rule: #424E63;
@@ -98,5 +102,21 @@ text { font-family: var(--sans); }
       <g clip-path="url(#surface-explore)">
       <g class="sheen" opacity="0" style="--i:2;--start:-148px;--end:960px">
         <rect width="270" height="142" transform="skewX(-20)" fill="url(#gleam-explore)"/>
-      </g></g><text x="61" y="83" font-size="78" fill="var(--rail-ink)" class="display" text-anchor="middle" >03</text><text x="61" y="114" font-size="17" fill="var(--rail-ink)" class="" text-anchor="middle" >Explore</text><g class="entry" style="--i:2"><text x="154" y="73" font-size="49" fill="var(--ink)" class="display" text-anchor="start" text-decoration="underline" style="text-decoration-thickness:1px;text-underline-offset:5px">ClashVision &amp; F1</text><text x="154" y="108" font-size="16" fill="var(--muted)" class="" text-anchor="start" >Python / PyTorch / DuckDB</text><text x="488" y="65" font-size="18" fill="var(--ink)" class="" text-anchor="start" >Real-time tactical battle prediction</text><text x="488" y="89" font-size="18" fill="var(--ink)" class="" text-anchor="start" >and high-frequency lap simulation.</text></g>
+      </g></g><defs>
+      <g id="blade">
+        <path fill="currentColor" d="M0 0C-1-13-14-17-6-27Q-1-31 0-41Q1-31 6-27C14-17 1-13 0 0Z"/>
+        <path fill="var(--rail)" d="M0-8C-1-16-7-19 0-29C7-19 1-16 0-8"/>
+        <path fill="currentColor" d="M0-14Q-4-21 0-24Q4-21 0-14"/>
+        <circle cy="-44" r="1.6" fill="currentColor"/>
+      </g>
+      <g id="rose"><use href="#blade" transform="rotate(0)"/><use href="#blade" transform="rotate(30)"/><use href="#blade" transform="rotate(60)"/><use href="#blade" transform="rotate(90)"/><use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(150)"/><use href="#blade" transform="rotate(180)"/><use href="#blade" transform="rotate(210)"/><use href="#blade" transform="rotate(240)"/><use href="#blade" transform="rotate(270)"/><use href="#blade" transform="rotate(300)"/><use href="#blade" transform="rotate(330)"/>
+        <circle r="9" fill="var(--rail)" stroke="currentColor" stroke-width="2"/>
+        <circle r="5" fill="currentColor"/>
+      </g>
+    </defs>
+    <g clip-path="url(#clip-explore)" aria-hidden="true"
+       style="color:var(--rail-ink);--rail:var(--yellow)">
+      <use href="#rose" transform="translate(61 -2) scale(1.33 .54)" opacity=".75"/>
+      <use href="#rose" transform="translate(61 144) scale(1.33 .54)" opacity=".75"/>
+    </g><text x="61" y="83" font-size="78" fill="var(--rail-ink)" class="display" text-anchor="middle" >03</text><text x="61" y="114" font-size="17" fill="var(--rail-ink)" class="" text-anchor="middle" >Explore</text><g class="entry" style="--i:2"><text x="154" y="73" font-size="49" fill="var(--ink)" class="display" text-anchor="start" text-decoration="underline" style="text-decoration-thickness:1px;text-underline-offset:5px">ClashVision &amp; F1</text><text x="154" y="108" font-size="16" fill="var(--muted)" class="" text-anchor="start" >Python / PyTorch / DuckDB</text><text x="488" y="65" font-size="18" fill="var(--ink)" class="" text-anchor="start" >Real-time tactical battle prediction</text><text x="488" y="89" font-size="18" fill="var(--ink)" class="" text-anchor="start" >and high-frequency lap simulation.</text></g>
 </svg>

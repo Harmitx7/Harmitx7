@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 202" class="light" role="img">
 <title>Every day, in blue / 53 weeks / REFRESHED DAILY</title>
 <style>/* Hallmark · shape: Index · genre: editorial · theme: brand · redesign: full
- * paper: #F3F3F0 · accent: #244DFF · display: Instrument Serif · body: Geist · hero: Cover · nav: GitHub · footer: Colophon · signature: portrait and calendar in halftone
+ * paper: #FAF8EF · accent: #244DFF · display: Instrument Serif · body: Geist · hero: Cover · nav: GitHub · footer: Colophon · signature: portrait and calendar in halftone
  * axes: light/serif/blue · posture: full palette · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: R, composed separate narrow layouts for the biography and project descriptions */
 :root {
-  --paper: #F3F3F0;
+  --paper: #FAF8EF;
   --ink: #151515;
   --muted: #454748;
   --rule: #B6BDC8;
@@ -14,6 +14,10 @@
   --rail-ink: #151515;
   --yellow: #FDCA17;
   --cover: #1D40CE;
+  --cobalt: #16377A;
+  --glaze: #628DD1;
+  --ivory: #FFFBEA;
+  --gold: #F5C34F;
   --cream: #FFFDF3;
   --print: #101A44;
   --peak: #315BFF;
@@ -26,7 +30,7 @@
   --sans: Geist, Arial, "Liberation Sans", sans-serif;
 }
 :root.dark {
-  --paper: #0D1117;
+  --paper: #0D1527;
   --ink: #F0F6FC;
   --muted: #BBC6D3;
   --rule: #424E63;

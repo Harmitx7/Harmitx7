@@ -20,7 +20,7 @@
         <use xlink:href="#sprig"/><use xlink:href="#sprig" transform="rotate(180)"/>
         <use xlink:href="#bloom"/><use xlink:href="#bloom" transform="rotate(90)"/>
         <use xlink:href="#bloom" transform="rotate(180)"/><use xlink:href="#bloom" transform="rotate(270)"/>
-        <circle r="2.2" fill="#142965"/>
+        <circle r="2.8" fill="#f5c34f"/>
         <path fill="#27478f" d="M-60-5l3 5-3 5-3-5M60-5l3 5-3 5-3-5"/>
       </g>
     </pattern>

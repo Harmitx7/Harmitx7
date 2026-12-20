@@ -11,6 +11,7 @@ from PIL import Image, ImageEnhance
 if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from scripts.maiolica import finial, portrait_rim
 from scripts.profile_style import label, svg
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -109,8 +110,8 @@ def render_hero_svg(
     """A cobalt cover with a circular two-ink print and an underlined portfolio URL."""
     matrix = generate_halftone_matrix_paths(
         source_portrait_path or AVATAR_PATH,
-        cols=61,
-        rows=61,
+        cols=74,
+        rows=74,
         start_x=0,
         start_y=0,
         step_x=1,
@@ -121,10 +122,10 @@ def render_hero_svg(
     pad = 20 if mobile else 36
     x, y, scale = (208, 20, 0.45) if mobile else (469, 30, 1.04)
     parts = [
-        f"""<defs><clipPath id="plate"><circle cx="180" cy="180" r="180"/></clipPath></defs>
+        f"""<defs><clipPath id="plate"><circle cx="180" cy="180" r="151"/></clipPath></defs>
     <g transform="translate({x} {y}) scale({scale})">
-    <circle cx="180" cy="180" r="180" fill="var(--yellow)"/>
-    <g id="halftone-matrix" clip-path="url(#plate)"><g transform="scale(6)">{matrix}</g></g></g>"""
+    {portrait_rim()}
+    <g id="halftone-matrix" clip-path="url(#plate)"><g transform="translate(29 29) scale({302/73:.5f})">{matrix}</g></g></g>"""
     ]
     # The fixed masks isolate each moving line without moving the link or biography.
     baselines = (96, 159) if mobile else (142, 251)
@@ -183,6 +184,7 @@ def render_hero_svg(
             )
         )
     parts.append(f'<path d="M{pad} {height-67}H{width-pad}" stroke="var(--cream)" opacity=".6"/>')
+    parts.append(finial(width, height - 67))
     parts.append(
         label(
             pad,
@@ -211,7 +213,7 @@ def render_hero_svg(
         "".join(parts),
         scene="cover",
         paper="cover",
-        fonts=("serif",),
+        fonts=("name",),
     )
 
 

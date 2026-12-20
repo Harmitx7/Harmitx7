@@ -13,3 +13,12 @@ GitHub's strict Content Security Policy (CSP) forbids loading web fonts (`@font-
    ```
 
 No external `.woff2` or `.ttf` files are bundled to keep repository size lean and eliminate network latency.
+
+### Profile name subset
+
+The cover embeds only the letters it uses from the repository's Instrument Serif font.
+To regenerate it after a name change, run this from the repository root with FontTools installed:
+
+```sh
+pyftsubset fonts/serif-400.woff --text="Harmit Kalal" --flavor=woff --output-file=fonts/name-400.woff
+```
