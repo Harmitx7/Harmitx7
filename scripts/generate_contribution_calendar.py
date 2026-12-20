@@ -5,95 +5,24 @@ Visual Direction: High-contrast Swiss/Editorial typography, warm paper-and-ink c
 Strictly Camo-compliant (< 50 KB), self-contained, and valid SVG XML.
 """
 
-import base64
 import json
 import os
 import sys
 from datetime import datetime
 from typing import Any, Dict, List, Optional, Tuple
 
+if __package__ in (None, ""):
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from scripts.profile_style import label, svg
+
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-if REPO_ROOT not in sys.path:
-    sys.path.insert(0, REPO_ROOT)
 
 DATA_CONTRIB = os.path.join(REPO_ROOT, "data", "contributions.json")
 OUT_ASSET = os.path.join(REPO_ROOT, "assets", "contribution-calendar.svg")
 OUT_CARD = os.path.join(REPO_ROOT, "cards", "heatmap.svg")
-FONTS_DIR = os.path.join(REPO_ROOT, "fonts")
-
-# Check static mode
-IS_STATIC = os.environ.get("STATIC") == "1"
-
-# ══════════════════════════════════════════════════════════════════════════
-# COLOR PALETTE — "EVERY DAY, IN BLUE" DUAL-MODE SPECIFICATION
-# ══════════════════════════════════════════════════════════════════════════
-THEME_PALETTES = {
-    "light": {
-        "bg_surface": "#F3F3F0",        # Warm off-white paper canvas
-        "border_container": "#DEDEDA",  # Subtle container edge hairline
-        "text_primary": "#171717",      # Near-black editorial ink
-        "text_secondary": "#77777D",    # Neutral grey metadata & month labels
-        "accent_blue": "#244DFF",       # Strong electric blue for title and peak
-        "levels": {
-            0: "#E6E6E2",  # Empty pale-grey cell
-            1: "#DCE4FF",  # Level 1: pale soft blue
-            2: "#AFC1FF",  # Level 2: light blue
-            3: "#5478FF",  # Level 3: medium blue
-            4: "#244DFF",  # Level 4: strong electric blue
-        },
-    },
-    "dark": {
-        "bg_surface": "#0D1117",        # Obsidian GitHub dark canvas
-        "border_container": "#30363D",  # Subtle container edge hairline
-        "text_primary": "#F0F6FC",      # Luminous titanium white
-        "text_secondary": "#8B949E",    # Slate grey metadata & month labels
-        "accent_blue": "#388BFD",       # Luminous electric cobalt
-        "levels": {
-            0: "#161B22",  # Empty dark grid cell
-            1: "#0E3A75",  # Level 1: deep midnight blue
-            2: "#1B54B8",  # Level 2: cobalt blue
-            3: "#2870EA",  # Level 3: radiant blue
-            4: "#388BFD",  # Level 4: high-intensity electric blue
-        },
-    },
-}
-
-FONT_SERIF = "'Instrument Serif', Georgia, 'Times New Roman', serif"
-FONT_SANS = "Geist, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-FONT_MONO = "'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-
-# ══════════════════════════════════════════════════════════════════════════
-# FONT SUBSETTING & BASE64 EMBEDDING
-# ══════════════════════════════════════════════════════════════════════════
-_CACHED_FONTS: Dict[str, str] = {}
 
 
-def get_embedded_fonts_css() -> str:
-    """Generate @font-face CSS rules with embedded Base64 WOFF data URIs for Instrument Serif."""
-    if "serif" not in _CACHED_FONTS:
-        fpath = os.path.join(FONTS_DIR, "serif-400.woff")
-        if os.path.exists(fpath):
-            with open(fpath, "rb") as f:
-                _CACHED_FONTS["serif"] = base64.b64encode(f.read()).decode("ascii")
-        else:
-            _CACHED_FONTS["serif"] = ""
-    b64 = _CACHED_FONTS.get("serif", "")
-    if not b64:
-        return ""
-    return (
-        f"@font-face {{\n"
-        f"  font-family: 'Instrument Serif';\n"
-        f"  font-style: normal;\n"
-        f"  font-weight: 400;\n"
-        f"  src: url('data:font/woff;base64,{b64}') format('woff');\n"
-        f"  font-display: swap;\n"
-        f"}}"
-    )
-
-
-# ══════════════════════════════════════════════════════════════════════════
-# DATA EXTRACTION PIPELINE
-# ══════════════════════════════════════════════════════════════════════════
 def extract_calendar_data(contrib_data: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """Extract and validate 53-week contribution grid from contributions JSON."""
     if contrib_data is None:
@@ -104,7 +33,7 @@ def extract_calendar_data(contrib_data: Optional[Dict[str, Any]] = None) -> Dict
             contrib_data = {}
 
     raw_weeks = contrib_data.get("weeks", [])
-    total_contributions = contrib_data.get("total_contributions", 257)
+    total_contributions = contrib_data.get("total_contributions", 0)
 
     # Ensure 53 weeks
     if len(raw_weeks) > 53:
@@ -128,11 +57,7 @@ def extract_calendar_data(contrib_data: Optional[Dict[str, Any]] = None) -> Dict
                 m_key = dt.strftime("%Y-%m")
                 if m_key not in seen_months:
                     seen_months.add(m_key)
-                    # Filter: Only show labels up to August to allow bottom-right legend space
-                    # matching the editorial reference layout perfectly
-                    month_name = dt.strftime("%b")
-                    if col_idx <= 38:
-                        month_positions.append((col_idx, month_name))
+                    month_positions.append((col_idx, dt.strftime("%b")))
             except Exception:
                 pass
 
@@ -150,189 +75,64 @@ def render_contribution_calendar_svg(
     calendar_data: Optional[Dict[str, Any]] = None,
     theme: str = "light",
     is_static: Optional[bool] = None,
+    *,
+    mobile=False,
 ) -> str:
-    """Render 880x238 editorial contribution calendar SVG with 3.7:1 aspect ratio."""
-    if is_static is None:
-        is_static = IS_STATIC
-
-    if calendar_data is None:
-        calendar_data = extract_calendar_data()
-
-    pal = THEME_PALETTES.get(theme, THEME_PALETTES["light"])
-    bg_surface = pal["bg_surface"]
-    border_container = pal["border_container"]
-    text_primary = pal["text_primary"]
-    text_secondary = pal["text_secondary"]
-    accent_blue = pal["accent_blue"]
-    level_colors = pal["levels"]
-
-    w, h = 880, 238
-    fonts_css = get_embedded_fonts_css()
-
-    weeks = calendar_data["weeks"]
-    month_positions = calendar_data["month_positions"]
-
-    # Geometry constants
-    left_x = 44.0
-    grid_y = 74.0
-    step = 14.8
-
-    # Build columns and cells SVG
-    col_svg_list = []
-
-    for col_idx, week in enumerate(weeks):
-        cx = round(left_x + col_idx * step, 1)
-        anim_attr = ""
-        if not is_static:
-            delay = f"{0.18 + col_idx * 0.011:.3f}s"
-            anim_attr = f' style="animation-delay:{delay}"'
-
-        cell_rects = []
-        for row_idx, day in enumerate(week):
-            cy = round(grid_y + row_idx * step, 1)
-            level = day.get("level", 0) if day else 0
-            if level not in level_colors:
-                level = 0
-
-            cell_rects.append(f'<rect class="c l{level}" x="{cx}" y="{cy}"/>')
-
-        col_svg_list.append(
-            f'    <g class="col-week"{anim_attr}>' + "".join(cell_rects) + "</g>"
+    """Each day is one dot. Missing days leave blank space at either end."""
+    data = extract_calendar_data() if calendar_data is None else calendar_data
+    width, height, pad = (390, 202, 20) if mobile else (880, 250, 36)
+    step = (width - pad * 2) / 53
+    top = 89 if mobile else 90
+    parts = [
+        label(
+            pad, 46 if mobile else 57, "Every day, in blue", 36 if mobile else 50, "ink", "display"
+        ),
+        label(
+            pad if mobile else width - pad,
+            70 if mobile else 53,
+            "Refreshed daily",
+            15 if mobile else 17,
+            "muted",
+            anchor="start" if mobile else "end",
+        ),
+    ]
+    paths = [[] for _ in range(5)]
+    for col, week in enumerate(data["weeks"]):
+        for row, day in enumerate(week):
+            if day is None:
+                continue
+            level = day.get("level", 0)
+            paths[level if level in range(5) else 0].append(f"M{col} {row}h0")
+    parts.append(
+        f'<g class="imprint"><g transform="translate({pad+step/2:.2f} {top}) scale({step:.5f})" stroke-linecap="round">'
+    )
+    for level, path in enumerate(paths):
+        parts.append(
+            f'<path d="{"".join(path)}" stroke="var(--level{level})" stroke-width="{.59 if not level else .85}"/>'
         )
-
-    rendered_grid_svg = "\n".join(col_svg_list)
-
-    # Build month labels
-    month_labels_svg = []
-    for col_idx, lbl in month_positions:
-        mx = round(left_x + col_idx * step + 5.7, 1)
-        month_labels_svg.append(
-            f'<text x="{mx}" y="206" fill="{text_secondary}" class="mono" font-size="10" text-anchor="middle">{lbl}</text>'
-        )
-    rendered_months_svg = "\n    ".join(month_labels_svg)
-
-    # Master CSS Architecture
-    if is_static:
-        extra_css = """
-    * { animation: none !important; opacity: 1 !important; transform: none !important; }
-    """
-    else:
-        extra_css = """
-    @keyframes fadeIn {
-      0% { opacity: 0; }
-      100% { opacity: 1; }
-    }
-    @keyframes slideUp {
-      0% { opacity: 0; transform: translateY(10px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes colRise {
-      0% { opacity: 0; transform: scale(0.65); }
-      100% { opacity: 1; transform: scale(1); }
-    }
-
-    .anim-root { animation: fadeIn 0.8s ease both; }
-    .anim-header { animation: slideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both; }
-    .anim-footer { animation: fadeIn 0.50s ease 0.82s both; }
-    .col-week {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: colRise 0.40s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, ::before, ::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        opacity: 1 !important;
-        transform: none !important;
-      }
-      .col-week { transform: none !important; }
-    }
-    """
-
-    svg = f"""<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="{h}">
-  <defs>
-    <style>
-      {fonts_css}
-      text {{ font-family: {FONT_SANS}; }}
-      .serif {{ font-family: {FONT_SERIF}; }}
-      .sans {{ font-family: {FONT_SANS}; }}
-      .mono {{ font-family: {FONT_MONO}; }}
-      rect.c {{
-        width: 11.4px;
-        height: 11.4px;
-        rx: 2.5px;
-        transform-box: fill-box;
-        transform-origin: center;
-        transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), filter 180ms ease;
-      }}
-      @media (hover: hover) {{
-        rect.c:hover {{
-          transform: scale(1.42);
-          filter: drop-shadow(0 0 4px #388BFD);
-          cursor: pointer;
-        }}
-      }}
-      .l0 {{ fill: {level_colors[0]}; }}
-      .l1 {{ fill: {level_colors[1]}; }}
-      .l2 {{ fill: {level_colors[2]}; }}
-      .l3 {{ fill: {level_colors[3]}; }}
-      .l4 {{ fill: {level_colors[4]}; }}
-      {extra_css}
-    </style>
-  </defs>
-
-  <!-- Container Surface with Subtle Rounded Border -->
-  <g class="anim-root">
-    <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="16" fill="{bg_surface}" stroke="{border_container}" stroke-width="1"/>
-  </g>
-
-  <!-- ══════════════════════════════════════════════════════════════════════════
-       HEADER — "Every day, in blue" & REFRESHED DAILY
-       ══════════════════════════════════════════════════════════════════════════ -->
-  <g class="anim-header">
-    <!-- Upper-Left Headline -->
-    <text x="{left_x}" y="48">
-      <tspan class="serif" font-size="34" font-weight="400" fill="{text_primary}">Every day, </tspan>
-      <tspan class="serif" font-size="34" font-style="italic" fill="{accent_blue}">in blue</tspan>
-    </text>
-
-    <!-- Upper-Right Daily Status -->
-    <text x="836" y="44" fill="{text_secondary}" class="mono" font-size="10" font-weight="500" letter-spacing="2.5" text-anchor="end">
-      REFRESHED DAILY
-    </text>
-  </g>
-
-  <!-- ══════════════════════════════════════════════════════════════════════════
-       CONTRIBUTION GRID (53 WEEKS x 7 DAYS)
-       ══════════════════════════════════════════════════════════════════════════ -->
-  <g>
-{rendered_grid_svg}
-  </g>
-
-  <!-- ══════════════════════════════════════════════════════════════════════════
-       FOOTER — MONTH LABELS & FIVE-TIER BLUE INTENSITY LEGEND
-       ══════════════════════════════════════════════════════════════════════════ -->
-  <g class="anim-footer">
-    <!-- Month Labels -->
-    {rendered_months_svg}
-
-    <!-- Bottom-Right Intensity Legend: less [][][][][] more -->
-    <g transform="translate(714, 198)">
-      <text x="0" y="8" fill="{text_secondary}" class="mono" font-size="10">less</text>
-      <rect x="28" y="0" width="8.5" height="8.5" rx="2" fill="{level_colors[0]}" />
-      <rect x="39" y="0" width="8.5" height="8.5" rx="2" fill="{level_colors[1]}" />
-      <rect x="50" y="0" width="8.5" height="8.5" rx="2" fill="{level_colors[2]}" />
-      <rect x="61" y="0" width="8.5" height="8.5" rx="2" fill="{level_colors[3]}" />
-      <rect x="72" y="0" width="8.5" height="8.5" rx="2" fill="{level_colors[4]}" />
-      <text x="86" y="8" fill="{text_secondary}" class="mono" font-size="10">more</text>
-    </g>
-  </g>
-</svg>"""
-    return svg
+    parts.append("</g></g>")
+    # Label from right to left so a short first month never crowds the next.
+    limit = width - pad + 1
+    for col, month in reversed(data["month_positions"]):
+        x = min(pad + col * step, width - pad - 30)
+        if x + 30 <= limit:
+            parts.append(
+                label(round(x), 155 if mobile else 221, month, 13 if mobile else 15, "muted")
+            )
+            limit = x - 8
+    x, y = (width - 168, 181) if mobile else (width - 365, 47)
+    parts.append(label(x, y + 5, "less", 14 if mobile else 16, "muted"))
+    for i in range(5):
+        parts.append(f'<circle cx="{x+36+14*i}" cy="{y}" r="5" fill="var(--level{i})"/>')
+    parts.append(label(x + 105, y + 5, "more", 14 if mobile else 16, "muted"))
+    return svg(
+        theme,
+        width,
+        height,
+        "Every day, in blue / 53 weeks / REFRESHED DAILY",
+        "".join(parts),
+        static=is_static,
+    )
 
 
 def compile_contribution_calendar(

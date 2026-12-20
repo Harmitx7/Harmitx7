@@ -15,7 +15,7 @@ Engine Guarantees:
 - Warm paper-and-ink editorial foundation with three controlled accents (Blue, Red, Yellow).
 - ZERO coordinate collisions or transform-collapse bugs: all groups maintain explicit geometry.
 - Embedded Base64 WOFF font subsets (Instrument Serif, Geist, Geist Mono).
-- Staggered CSS animation sequence top-to-bottom.
+- Short entrance on the name and charts, with all content visible from the first frame.
 - Full STATIC=1 support for final-frame rendering.
 - Complete prefers-reduced-motion accessibility fallbacks.
 - GitHub Camo compliance (< 50 KB per card, valid XML, zero external requests).
@@ -25,12 +25,20 @@ import base64
 import json
 import os
 import sys
-from html import escape
 from typing import Any, Dict, List, Optional
 
+if __package__ in (None, ""):
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from scripts.generate_contribution_calendar import (
+    extract_calendar_data,
+    render_contribution_calendar_svg,
+)
+from scripts.generate_hero import render_hero_svg
+from scripts.generate_monthly_activity import extract_monthly_data, render_monthly_activity_svg
+from scripts.profile_style import label, svg
+
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-if REPO_ROOT not in sys.path:
-    sys.path.insert(0, REPO_ROOT)
 DATA_CONTRIB = os.path.join(REPO_ROOT, "data", "contributions.json")
 OUT_DIR = os.path.join(REPO_ROOT, "cards")
 FONTS_DIR = os.path.join(REPO_ROOT, "fonts")
@@ -38,31 +46,27 @@ FONTS_DIR = os.path.join(REPO_ROOT, "fonts")
 # Check static mode
 IS_STATIC = os.environ.get("STATIC") == "1"
 
-# Import Editorial Typographic Hero, Monthly Activity & Contribution Calendar Generators
-from scripts.generate_hero import render_hero_svg
-from scripts.generate_monthly_activity import render_monthly_activity_svg, extract_monthly_data
-from scripts.generate_contribution_calendar import render_contribution_calendar_svg, extract_calendar_data
 
 # ══════════════════════════════════════════════════════════════════════════
 # WARM PAPER-AND-INK EDITORIAL PALETTE (Master Reference Specification)
 # ══════════════════════════════════════════════════════════════════════════
-BG_BASE = "#F3F3F0"          # Warm off-white paper canvas
-BG_CARD = "#F3F3F0"          # Primary editorial container paper
-BG_SUBTLE = "#EAEAEC"        # Inset panel surface
+BG_BASE = "#F3F3F0"  # Warm off-white paper canvas
+BG_CARD = "#F3F3F0"  # Primary editorial container paper
+BG_SUBTLE = "#EAEAEC"  # Inset panel surface
 BORDER_HAIRLINE = "#DEDEDA"  # 1px warm structural hairline
-BORDER_FOCUS = "#C4C4C0"     # Higher contrast hairline divider
-DIVIDER_LINE = "#DEDEDA"     # Metric dividers
+BORDER_FOCUS = "#C4C4C0"  # Higher contrast hairline divider
+DIVIDER_LINE = "#DEDEDA"  # Metric dividers
 
 # The Three Signature World Solid Colors
-COLOR_BUILD = "#244DFF"      # Vibrant Electric Blue (01 // BUILD)
-COLOR_CREATE = "#F13931"     # Vibrant Tomato Red / Crimson (02 // CREATE)
-COLOR_EXPLORE = "#FDCA17"    # Warm Golden Amber / Yellow (03 // EXPLORE)
+COLOR_BUILD = "#244DFF"  # Vibrant Electric Blue (01 // BUILD)
+COLOR_CREATE = "#F13931"  # Vibrant Tomato Red / Crimson (02 // CREATE)
+COLOR_EXPLORE = "#FDCA17"  # Warm Golden Amber / Yellow (03 // EXPLORE)
 
 # High-contrast Editorial Typography
-TEXT_PRIMARY = "#151515"     # Near-black editorial ink
-TEXT_SECONDARY = "#52524C"   # Slate body text
-TEXT_MUTED = "#77777D"       # Muted graphite / metadata
-TEXT_FAINT = "#A0A0A5"       # Faint captions & guide rules
+TEXT_PRIMARY = "#151515"  # Near-black editorial ink
+TEXT_SECONDARY = "#52524C"  # Slate body text
+TEXT_MUTED = "#77777D"  # Muted graphite / metadata
+TEXT_FAINT = "#A0A0A5"  # Faint captions & guide rules
 
 FONT_SERIF = "'Instrument Serif', Georgia, 'Times New Roman', serif"
 FONT_SANS = "Geist, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
@@ -136,7 +140,7 @@ def get_base_css(extra_css: str = "", font_keys: Optional[List[str]] = None) -> 
     .serif {{ font-family: {FONT_SERIF}; }}
     .sans {{ font-family: {FONT_SANS}; }}
     .mono {{ font-family: {FONT_MONO}; }}
-    
+
     .anim-fade {{ animation: fadeIn 0.8s ease both; }}
     .anim-lift {{ animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }}
 
@@ -175,7 +179,7 @@ def render_hero_card() -> str:
   <defs>
     <style>{get_base_css(extra_css, ["serif", "sans"])}</style>
     <linearGradient id="p-sheen" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{ACCENT_BLUE}" stop-opacity="0.12"/>
+      <stop offset="0%" stop-color="{COLOR_BUILD}" stop-opacity="0.12"/>
       <stop offset="100%" stop-color="{BG_BASE}" stop-opacity="0.8"/>
     </linearGradient>
   </defs>
@@ -186,7 +190,7 @@ def render_hero_card() -> str:
   <!-- Top Metadata Header -->
   <g class="d-hdr">
     <text x="36" y="36" fill="{TEXT_MUTED}" class="mono" font-size="11" letter-spacing="2">PORTFOLIO · 2026</text>
-    <circle cx="682" cy="32" r="3.5" fill="{ACCENT_BLUE}"/>
+    <circle cx="682" cy="32" r="3.5" fill="{COLOR_BUILD}"/>
     <text x="696" y="36" fill="{TEXT_SECONDARY}" class="mono" font-size="11" letter-spacing="1">AVAILABLE FOR CORE ROLES</text>
     <line x1="36" y1="48" x2="844" y2="48" stroke="{BORDER_HAIRLINE}" stroke-width="1"/>
   </g>
@@ -194,7 +198,7 @@ def render_hero_card() -> str:
   <!-- Left Content Column (Strictly x=36 to x=540 to prevent any overlap) -->
   <g class="d-name">
     <text x="36" y="106" fill="{TEXT_PRIMARY}" class="serif" font-size="52" letter-spacing="-0.5">Harmit Kalal</text>
-    <text x="36" y="136" fill="{ACCENT_BLUE}" class="sans" font-size="14.5" font-weight="600" letter-spacing="0.5">AI Systems Engineer &amp; System Architect</text>
+    <text x="36" y="136" fill="{COLOR_BUILD}" class="sans" font-size="14.5" font-weight="600" letter-spacing="0.5">AI Systems Engineer &amp; System Architect</text>
   </g>
 
   <g class="d-body">
@@ -207,12 +211,12 @@ def render_hero_card() -> str:
 
     <!-- Editorial Spec Rows -->
     <line x1="36" y1="222" x2="540" y2="222" stroke="{BORDER_HAIRLINE}" stroke-width="1"/>
-    
+
     <text x="36" y="246" fill="{TEXT_MUTED}" class="mono" font-size="10.5" letter-spacing="1">PRIMARY</text>
     <text x="100" y="246" fill="{TEXT_PRIMARY}" class="sans" font-size="12">Multi-Agent Governance · Telemetry Analytics · Deception Layers</text>
 
     <text x="36" y="270" fill="{TEXT_MUTED}" class="mono" font-size="10.5" letter-spacing="1">ORIGIN</text>
-    <text x="100" y="270" fill="{TEXT_SECONDARY}" class="sans" font-size="12">India &#160;·&#160; <tspan fill="{ACCENT_BLUE}">harmit.vercel.app</tspan> &#160;·&#160; <tspan fill="{TEXT_MUTED}">github.com/Harmitx7</tspan></text>
+    <text x="100" y="270" fill="{TEXT_SECONDARY}" class="sans" font-size="12">India &#160;·&#160; <tspan fill="{COLOR_BUILD}">harmit.vercel.app</tspan> &#160;·&#160; <tspan fill="{TEXT_MUTED}">github.com/Harmitx7</tspan></text>
   </g>
 
   <!-- Right Column: Dedicated Architectural Vector Portrait (Starts at x=580, completely isolated) -->
@@ -229,14 +233,14 @@ def render_hero_card() -> str:
     <g transform="translate(642, 86)">
       <!-- Head Contour & Neural Geometry -->
       <circle cx="70" cy="54" r="42" fill="none" stroke="{BORDER_FOCUS}" stroke-width="1.2"/>
-      <circle cx="70" cy="54" r="32" fill="none" stroke="{ACCENT_BLUE}" stroke-width="1.5" stroke-opacity="0.8"/>
-      <circle cx="70" cy="54" r="20" fill="none" stroke="{ACCENT_YELLOW}" stroke-width="1" stroke-opacity="0.6"/>
+      <circle cx="70" cy="54" r="32" fill="none" stroke="{COLOR_BUILD}" stroke-width="1.5" stroke-opacity="0.8"/>
+      <circle cx="70" cy="54" r="20" fill="none" stroke="{COLOR_EXPLORE}" stroke-width="1" stroke-opacity="0.6"/>
 
       <!-- Stylized Vector Lines (Profile & Vision Ray) -->
       <path d="M 52 46 Q 70 30 88 46 Q 96 60 84 76 Q 70 88 54 82" fill="none" stroke="{TEXT_PRIMARY}" stroke-width="1.8" stroke-linecap="round"/>
-      <path d="M 64 64 L 88 64" fill="none" stroke="{ACCENT_BLUE}" stroke-width="1.5" stroke-linecap="round"/>
-      <path d="M 88 64 L 102 52" fill="none" stroke="{ACCENT_YELLOW}" stroke-width="1.5" stroke-linecap="round"/>
-      <circle cx="102" cy="52" r="3" fill="{ACCENT_YELLOW}"/>
+      <path d="M 64 64 L 88 64" fill="none" stroke="{COLOR_BUILD}" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M 88 64 L 102 52" fill="none" stroke="{COLOR_EXPLORE}" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="102" cy="52" r="3" fill="{COLOR_EXPLORE}"/>
 
       <!-- Base Pedestal -->
       <path d="M 38 98 Q 70 90 102 98" fill="none" stroke="{BORDER_FOCUS}" stroke-width="1.5" stroke-linecap="round"/>
@@ -257,7 +261,6 @@ def render_heatmap_card(contrib_data: Dict[str, Any]) -> str:
     """Render 880x258 53-week 'Every day, in blue' contribution calendar SVG."""
     cal_data = extract_calendar_data(contrib_data)
     return render_contribution_calendar_svg(cal_data, is_static=IS_STATIC)
-
 
 
 # ══════════════════════════════════════════════════════════════════════════
@@ -322,14 +325,14 @@ def get_glass_card_css(
 ) -> str:
     """Generate scoped CSS for cinematic card entrance, ambient bloom, sequential content reveal, and glass shimmer."""
     if IS_STATIC:
-        return f"""
+        return """
     .anim-card, .glass-edge, .ambient-glow,
-    .content-stagger-1, .content-stagger-2, .content-stagger-3, .content-stagger-4, .content-stagger-5 {{
+    .content-stagger-1, .content-stagger-2, .content-stagger-3, .content-stagger-4, .content-stagger-5 {
       opacity: 1 !important;
       transform: none !important;
-    }}
-    .ambient-glow {{ opacity: 0.20 !important; }}
-    .shimmer-rect {{ display: none !important; }}
+    }
+    .ambient-glow { opacity: 0.20 !important; }
+    .shimmer-rect { display: none !important; }
     """
 
     if isinstance(entrance_delay, str):
@@ -468,7 +471,7 @@ def render_projects_deck(theme: str = "light") -> str:
     Combines the 3 signature project domains (BUILD, CREATE, EXPLORE) into a single cohesive,
     responsive console with 2.5px top illuminated chromatic bevel tabs, preventing mobile slivers.
     """
-    is_dark = (theme == "dark")
+    is_dark = theme == "dark"
     bg_canvas = "#0D1117" if is_dark else "#F3F3F0"
     border_canvas = "#30363D" if is_dark else "#DEDEDA"
     bg_pod = "#161B22" if is_dark else "#FFFFFF"
@@ -484,7 +487,10 @@ def render_projects_deck(theme: str = "light") -> str:
 
     fonts_css = get_embedded_fonts_css(["serif", "sans", "mono"])
 
-    anim_css = "" if IS_STATIC else """
+    anim_css = (
+        ""
+        if IS_STATIC
+        else """
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
     .anim-root { animation: fadeIn 0.7s ease both; }
@@ -493,6 +499,7 @@ def render_projects_deck(theme: str = "light") -> str:
     .anim-pod-2 { animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both; }
     .anim-pod-3 { animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.38s both; }
     """
+    )
 
     svg = f"""<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 216" width="100%" height="216">
@@ -527,7 +534,7 @@ def render_projects_deck(theme: str = "light") -> str:
     <rect x="36" y="60" width="254" height="140" rx="10" fill="{bg_pod}" stroke="{border_pod}" stroke-width="1"/>
     <!-- Top 3px Chromatic Bevel -->
     <rect x="36" y="60" width="254" height="3" rx="1.5" fill="{accent_build}"/>
-    
+
     <text x="54" y="86" fill="{accent_build}" class="mono" font-size="10" font-weight="600" letter-spacing="1.5">01 // BUILD</text>
     <text x="272" y="86" fill="{accent_build}" class="sans" font-size="12" font-weight="600" text-anchor="end">→</text>
 
@@ -585,393 +592,112 @@ def render_projects_deck(theme: str = "light") -> str:
     return svg
 
 
-def render_tile_build(theme: str = "light") -> str:
-    """Render 286x196 signature card for BUILD (tribunal-kit) with 60fps GPU compositor motion."""
-    w, h = 286, 196
-    is_dark = (theme == "dark")
-    bg = "#161B22" if is_dark else COLOR_BUILD
-    border = "#388BFD" if is_dark else "#3B62FF"
-    text_color = "#F0F6FC" if is_dark else "#FFFFFF"
-    accent_bar = "#388BFD" if is_dark else "#FFFFFF"
-    fonts_css = get_embedded_fonts_css(["serif"])
-
-    anim_css = "" if IS_STATIC else """
-    @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes shimmerSweep {
-      0% { transform: rotate(26deg) translate(-220px, -120px); opacity: 0; }
-      2% { opacity: 0.8; }
-      12% { transform: rotate(26deg) translate(300px, -120px); opacity: 0.8; }
-      14%, 100% { transform: rotate(26deg) translate(360px, -120px); opacity: 0; }
-    }
-    .card-root {
-      animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
-      transform-box: fill-box;
-      transform-origin: center;
-      transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), filter 220ms ease;
-    }
-    .arrow {
-      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-    .shimmer-rect {
-      animation: shimmerSweep 7.5s cubic-bezier(0.16, 1, 0.3, 1) 0.6s infinite;
-      pointer-events: none;
-    }
-    @media (hover: hover) {
-      .card-root:hover {
-        transform: translateY(-2.5px);
-        filter: drop-shadow(0 8px 20px rgba(36, 77, 255, 0.35));
-        cursor: pointer;
-      }
-      .card-root:hover .arrow {
-        transform: translateX(4px);
-      }
-    }
-    .card-root:active {
-      transform: translateY(0px) scale(0.985);
-      transition-duration: 80ms;
-    }
-    """
-
-    bevel_bar = f'<rect x="1" y="1" width="{w-2}" height="3" rx="1.5" fill="{accent_bar}" />'
-
-    svg = f"""<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="{h}">
-  <defs>
-    <style>
-      {fonts_css}
-      text {{ font-family: {FONT_SANS}; }}
-      .serif {{ font-family: {FONT_SERIF}; }}
-      .mono {{ font-family: {FONT_MONO}; }}
-      {anim_css}
-      @media (prefers-reduced-motion: reduce) {{
-        *, ::before, ::after {{ animation: none !important; opacity: 1 !important; transform: none !important; }}
-        .shimmer-rect {{ display: none !important; }}
-      }}
-    </style>
-    <clipPath id="clip-build">
-      <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="16" />
-    </clipPath>
-    <linearGradient id="shimmer-build" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.0" />
-      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.06" />
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.25" />
-      <stop offset="52%" stop-color="#FFFFFF" stop-opacity="0.06" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0" />
-    </linearGradient>
-  </defs>
-
-  <g class="card-root">
-    <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="16" fill="{bg}" stroke="{border}" stroke-width="1" />
-    
-    <!-- Shimmer Highlight Sweep -->
-    <g clip-path="url(#clip-build)">
-      <rect class="shimmer-rect" x="0" y="0" width="70" height="280" fill="url(#shimmer-build)" />
-    </g>
-
-    {bevel_bar}
-
-    <text x="22" y="32" fill="{accent_bar}" class="mono" font-size="11" font-weight="600" letter-spacing="2">01 // BUILD</text>
-    <text x="264" y="32" fill="{accent_bar}" class="sans arrow" font-size="14" font-weight="600" text-anchor="end">→</text>
-
-    <text x="22" y="86" fill="{text_color}">
-      <tspan class="serif" font-size="30" font-weight="400">tribunal</tspan>
-      <tspan class="serif" font-size="30" font-style="italic">-kit</tspan>
-    </text>
-
-    <text x="22" y="122" fill="{text_color}" fill-opacity="0.92" font-size="12">
-      Anti-hallucination governance layer
-    </text>
-    <text x="22" y="140" fill="{text_color}" fill-opacity="0.92" font-size="12">
-      for autonomous AI coding agents.
-    </text>
-
-    <text x="22" y="170" fill="{text_color}" fill-opacity="0.65" class="mono" font-size="10">TypeScript · Rust</text>
-  </g>
-</svg>"""
-    return svg
+def _project(theme, mobile, key, number, color, title, stack, lines):
+    """Each row is one README link. The colour strip indexes the original three roles."""
+    width, height, rail = (390, 178, 73) if mobile else (880, 142, 122)
+    ink = "cream" if key == "build" else "rail-ink"
+    center = rail // 2
+    parts = [
+        f"""<defs><clipPath id="clip-{key}"><rect width="{rail}" height="{height}"/></clipPath></defs>
+    <g clip-path="url(#clip-{key})"><rect id="shimmer-{key}" width="{rail}" height="{height}" fill="var(--{color})"/></g>""",
+        label(center, 88 if mobile else 83, number, 52 if mobile else 78, ink, "display", "middle"),
+        label(
+            center,
+            115 if mobile else 114,
+            key.capitalize(),
+            15 if mobile else 17,
+            ink,
+            anchor="middle",
+        ),
+    ]
+    left = rail + (16 if mobile else 32)
+    parts.append(
+        label(
+            left,
+            50 if mobile else 73,
+            title,
+            39 if mobile else 49,
+            "ink",
+            "display",
+            attrs='text-decoration="underline" style="text-decoration-thickness:1px;text-underline-offset:5px"',
+        )
+    )
+    parts.append(label(left, 153 if mobile else 108, stack, 15 if mobile else 16, "muted"))
+    for i, line in enumerate(lines):
+        parts.append(
+            label(
+                left if mobile else 488, (87 if mobile else 65) + i * 24, line, 16 if mobile else 18
+            )
+        )
+    return svg(theme, width, height, title + " / " + " ".join(lines), "".join(parts))
 
 
-def render_tile_create(theme: str = "light") -> str:
-    """Render 286x196 signature card for CREATE (DeckReactor) with 60fps GPU compositor motion."""
-    w, h = 286, 196
-    is_dark = (theme == "dark")
-    bg = "#161B22" if is_dark else COLOR_CREATE
-    border = "#F85149" if is_dark else "#F7524A"
-    text_color = "#F0F6FC" if is_dark else "#FFFFFF"
-    accent_bar = "#F85149" if is_dark else "#FFFFFF"
-    fonts_css = get_embedded_fonts_css(["serif"])
-
-    anim_css = "" if IS_STATIC else """
-    @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes shimmerSweep {
-      0% { transform: rotate(26deg) translate(-220px, -120px); opacity: 0; }
-      2% { opacity: 0.8; }
-      12% { transform: rotate(26deg) translate(300px, -120px); opacity: 0.8; }
-      14%, 100% { transform: rotate(26deg) translate(360px, -120px); opacity: 0; }
-    }
-    .card-root {
-      animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
-      transform-box: fill-box;
-      transform-origin: center;
-      transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), filter 220ms ease;
-    }
-    .arrow {
-      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-    .shimmer-rect {
-      animation: shimmerSweep 7.5s cubic-bezier(0.16, 1, 0.3, 1) 1.2s infinite;
-      pointer-events: none;
-    }
-    @media (hover: hover) {
-      .card-root:hover {
-        transform: translateY(-2.5px);
-        filter: drop-shadow(0 8px 20px rgba(248, 81, 73, 0.35));
-        cursor: pointer;
-      }
-      .card-root:hover .arrow {
-        transform: translateX(4px);
-      }
-    }
-    .card-root:active {
-      transform: translateY(0px) scale(0.985);
-      transition-duration: 80ms;
-    }
-    """
-
-    bevel_bar = f'<rect x="1" y="1" width="{w-2}" height="3" rx="1.5" fill="{accent_bar}" />'
-
-    svg = f"""<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="{h}">
-  <defs>
-    <style>
-      {fonts_css}
-      text {{ font-family: {FONT_SANS}; }}
-      .serif {{ font-family: {FONT_SERIF}; }}
-      .mono {{ font-family: {FONT_MONO}; }}
-      {anim_css}
-      @media (prefers-reduced-motion: reduce) {{
-        *, ::before, ::after {{ animation: none !important; opacity: 1 !important; transform: none !important; }}
-        .shimmer-rect {{ display: none !important; }}
-      }}
-    </style>
-    <clipPath id="clip-create">
-      <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="16" />
-    </clipPath>
-    <linearGradient id="shimmer-create" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.0" />
-      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.06" />
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.25" />
-      <stop offset="52%" stop-color="#FFFFFF" stop-opacity="0.06" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0" />
-    </linearGradient>
-  </defs>
-
-  <g class="card-root">
-    <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="16" fill="{bg}" stroke="{border}" stroke-width="1" />
-
-    <!-- Shimmer Highlight Sweep -->
-    <g clip-path="url(#clip-create)">
-      <rect class="shimmer-rect" x="0" y="0" width="70" height="280" fill="url(#shimmer-create)" />
-    </g>
-
-    {bevel_bar}
-
-    <text x="22" y="32" fill="{accent_bar}" class="mono" font-size="11" font-weight="600" letter-spacing="2">02 // CREATE</text>
-    <text x="264" y="32" fill="{accent_bar}" class="sans arrow" font-size="14" font-weight="600" text-anchor="end">→</text>
-
-    <text x="22" y="86" fill="{text_color}">
-      <tspan class="serif" font-size="30" font-weight="400">Deck</tspan>
-      <tspan class="serif" font-size="30" font-style="italic">Reactor</tspan>
-    </text>
-
-    <text x="22" y="122" fill="{text_color}" fill-opacity="0.92" font-size="12">
-      Dynamic canvas environments and
-    </text>
-    <text x="22" y="140" fill="{text_color}" fill-opacity="0.92" font-size="12">
-      generative visual developer tooling.
-    </text>
-
-    <text x="22" y="170" fill="{text_color}" fill-opacity="0.65" class="mono" font-size="10">React · SVG · Canvas</text>
-  </g>
-</svg>"""
-    return svg
+def render_tile_build(theme: str = "light", *, mobile=False) -> str:
+    return _project(
+        theme,
+        mobile,
+        "build",
+        "01",
+        "cover",
+        "tribunal-kit",
+        "TypeScript / Rust",
+        ("Anti-hallucination governance layer", "for autonomous AI coding agents."),
+    )
 
 
-def render_tile_explore(theme: str = "light") -> str:
-    """Render 286x196 signature card for EXPLORE (ClashVision & F1) with 60fps GPU compositor motion."""
-    w, h = 286, 196
-    is_dark = (theme == "dark")
-    bg = "#161B22" if is_dark else COLOR_EXPLORE
-    border = "#E3B341" if is_dark else "#E5B208"
-    text_color = "#F0F6FC" if is_dark else TEXT_PRIMARY
-    accent_bar = "#E3B341" if is_dark else TEXT_PRIMARY
-    fonts_css = get_embedded_fonts_css(["serif"])
-
-    anim_css = "" if IS_STATIC else """
-    @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes shimmerSweep {
-      0% { transform: rotate(26deg) translate(-220px, -120px); opacity: 0; }
-      2% { opacity: 0.8; }
-      12% { transform: rotate(26deg) translate(300px, -120px); opacity: 0.8; }
-      14%, 100% { transform: rotate(26deg) translate(360px, -120px); opacity: 0; }
-    }
-    .card-root {
-      animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.40s both;
-      transform-box: fill-box;
-      transform-origin: center;
-      transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), filter 220ms ease;
-    }
-    .arrow {
-      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-    .shimmer-rect {
-      animation: shimmerSweep 7.5s cubic-bezier(0.16, 1, 0.3, 1) 1.8s infinite;
-      pointer-events: none;
-    }
-    @media (hover: hover) {
-      .card-root:hover {
-        transform: translateY(-2.5px);
-        filter: drop-shadow(0 8px 20px rgba(227, 179, 65, 0.35));
-        cursor: pointer;
-      }
-      .card-root:hover .arrow {
-        transform: translateX(4px);
-      }
-    }
-    .card-root:active {
-      transform: translateY(0px) scale(0.985);
-      transition-duration: 80ms;
-    }
-    """
-
-    bevel_bar = f'<rect x="1" y="1" width="{w-2}" height="3" rx="1.5" fill="{accent_bar}" />'
-
-    svg = f"""<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="{h}">
-  <defs>
-    <style>
-      {fonts_css}
-      text {{ font-family: {FONT_SANS}; }}
-      .serif {{ font-family: {FONT_SERIF}; }}
-      .mono {{ font-family: {FONT_MONO}; }}
-      {anim_css}
-      @media (prefers-reduced-motion: reduce) {{
-        *, ::before, ::after {{ animation: none !important; opacity: 1 !important; transform: none !important; }}
-        .shimmer-rect {{ display: none !important; }}
-      }}
-    </style>
-    <clipPath id="clip-explore">
-      <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="16" />
-    </clipPath>
-    <linearGradient id="shimmer-explore" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.0" />
-      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.06" />
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.25" />
-      <stop offset="52%" stop-color="#FFFFFF" stop-opacity="0.06" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0" />
-    </linearGradient>
-  </defs>
-
-  <g class="card-root">
-    <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="16" fill="{bg}" stroke="{border}" stroke-width="1" />
-
-    <!-- Shimmer Highlight Sweep -->
-    <g clip-path="url(#clip-explore)">
-      <rect class="shimmer-rect" x="0" y="0" width="70" height="280" fill="url(#shimmer-explore)" />
-    </g>
-
-    {bevel_bar}
-
-    <text x="22" y="32" fill="{accent_bar}" class="mono" font-size="11" font-weight="600" letter-spacing="2">03 // EXPLORE</text>
-    <text x="264" y="32" fill="{accent_bar}" class="sans arrow" font-size="14" font-weight="600" text-anchor="end">→</text>
-
-    <text x="22" y="86" fill="{text_color}">
-      <tspan class="serif" font-size="28" font-weight="400">ClashVision </tspan>
-      <tspan class="serif" font-size="28" font-style="italic">&amp; F1</tspan>
-    </text>
-
-    <text x="22" y="122" fill="{text_color}" fill-opacity="0.9" font-size="12">
-      Real-time tactical battle prediction
-    </text>
-    <text x="22" y="140" fill="{text_color}" fill-opacity="0.9" font-size="12">
-      and high-frequency lap simulation.
-    </text>
-
-    <text x="22" y="170" fill="{text_color}" fill-opacity="0.65" class="mono" font-size="10">Python · PyTorch · DuckDB</text>
-  </g>
-</svg>"""
-    return svg
+def render_tile_create(theme: str = "light", *, mobile=False) -> str:
+    return _project(
+        theme,
+        mobile,
+        "create",
+        "02",
+        "red",
+        "DeckReactor",
+        "React / SVG / Canvas",
+        ("Dynamic canvas environments and", "generative visual developer tooling."),
+    )
 
 
-# ══════════════════════════════════════════════════════════════════════════
-# 5. EDITORIAL COLOPHON & VERIFICATION SEAL (cards/footer.svg)
-# ══════════════════════════════════════════════════════════════════════════
-def render_footer_card(theme: str = "light") -> str:
-    """Render 880x72 authentic verification seal and editorial colophon."""
-    is_dark = (theme == "dark")
-    bg = "#0D1117" if is_dark else BG_CARD
-    border = "#30363D" if is_dark else BORDER_HAIRLINE
-    text_primary = "#F0F6FC" if is_dark else TEXT_PRIMARY
-    text_muted = "#6E7681" if is_dark else TEXT_MUTED
-    pulse_dot = "#388BFD" if is_dark else COLOR_BUILD
-
-    fonts_css = get_embedded_fonts_css(["serif"])
-
-    anim_css = "" if IS_STATIC else f"""
-    @keyframes fadeIn {{ from {{ opacity: 0; }} to {{ opacity: 1; }} }}
-    @keyframes pulseGlow {{
-      0%, 100% {{ opacity: 0.7; transform: scale(1); }}
-      50% {{ opacity: 1.0; transform: scale(1.3); }}
-    }}
-    .card-root {{ animation: fadeIn 0.6s ease 0.40s both; }}
-    .anim-pulse {{
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: pulseGlow 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-    }}
-    """
-
-    svg = f"""<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 72" width="100%" height="72">
-  <defs>
-    <style>
-      {fonts_css}
-      text {{ font-family: {FONT_SANS}; }}
-      .serif {{ font-family: {FONT_SERIF}; }}
-      .mono {{ font-family: {FONT_MONO}; }}
-      {anim_css}
-      @media (prefers-reduced-motion: reduce) {{
-        *, ::before, ::after {{ animation: none !important; opacity: 1 !important; transform: none !important; }}
-      }}
-    </style>
-  </defs>
-
-  <g class="card-root">
-    <rect x="1" y="1" width="878" height="70" rx="14" fill="{bg}" stroke="{border}" stroke-width="1"/>
-
-    <!-- Left: Identity & Mandate -->
-    <text x="36" y="42" fill="{text_primary}" class="serif" font-size="20">Harmit Kalal</text>
-    <text x="148" y="42" fill="{text_muted}" class="sans" font-size="12"> · AI Systems Engineer &amp; System Architect</text>
-
-    <!-- Right: Verified Pipeline Indicator & Colophon Seal -->
-    <circle cx="594" cy="38" r="3.5" fill="{pulse_dot}" class="anim-pulse"/>
-    <text x="844" y="42" fill="{text_muted}" class="mono" font-size="10" text-anchor="end" letter-spacing="1.2">
-      VERIFIED TELEMETRY · DETERMINISTIC PIPELINE · DAILY REFRESH
-    </text>
-  </g>
-</svg>"""
-    return svg
+def render_tile_explore(theme: str = "light", *, mobile=False) -> str:
+    return _project(
+        theme,
+        mobile,
+        "explore",
+        "03",
+        "yellow",
+        "ClashVision & F1",
+        "Python / PyTorch / DuckDB",
+        ("Real-time tactical battle prediction", "and high-frequency lap simulation."),
+    )
 
 
-# ══════════════════════════════════════════════════════════════════════════
-# COMPILER DISPATCHER
-# ══════════════════════════════════════════════════════════════════════════
+def render_footer_card(theme: str = "light", *, mobile=False) -> str:
+    width, height, pad = (390, 146, 20) if mobile else (880, 108, 36)
+    parts = [
+        label(pad, 47 if mobile else 55, "Harmit Kalal", 36, "cream", "display"),
+        label(pad, 76 if mobile else 83, "AI Systems Engineer & System Architect", 16, "cream"),
+        label(
+            pad if mobile else width - pad,
+            106 if mobile else 52,
+            "Verified telemetry / Deterministic pipeline",
+            15 if mobile else 16,
+            "cream",
+            anchor="start" if mobile else "end",
+        ),
+        label(
+            pad if mobile else width - pad,
+            128 if mobile else 82,
+            "Daily refresh",
+            15 if mobile else 16,
+            "cream",
+            anchor="start" if mobile else "end",
+        ),
+    ]
+    return svg(
+        theme, width, height, "Harmit Kalal / Verified telemetry", "".join(parts), paper="cover"
+    )
+
+
 def compile_cards(out_dir: str = OUT_DIR) -> Dict[str, str]:
     """Render all editorial cards in dark and light themes into target directory."""
     os.makedirs(out_dir, exist_ok=True)
@@ -1051,6 +777,23 @@ def compile_cards(out_dir: str = OUT_DIR) -> Dict[str, str]:
             f.write(footer_content)
         results[footer_file] = footer_path
 
+        # GitHub allows picture sources, but no custom layout CSS in a README.
+        narrow = {
+            "hero": render_hero_svg(theme=theme, mobile=True),
+            "heatmap": render_contribution_calendar_svg(cal_data, theme=theme, mobile=True),
+            "activity": render_monthly_activity_svg(stats, theme=theme, mobile=True),
+            "build": render_tile_build(theme, mobile=True),
+            "create": render_tile_create(theme, mobile=True),
+            "explore": render_tile_explore(theme, mobile=True),
+            "footer": render_footer_card(theme, mobile=True),
+        }
+        for name, content in narrow.items():
+            filename = f"{name}-mobile-{theme}.svg"
+            path = os.path.join(out_dir, filename)
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(content)
+            results[filename] = path
+
         # Default fallback files (light theme copies for legacy markdown viewers)
         if theme == "light":
             defaults = {
@@ -1072,7 +815,9 @@ def compile_cards(out_dir: str = OUT_DIR) -> Dict[str, str]:
             # Mirror to assets
             with open(os.path.join(assets_dir, "monthly-activity.svg"), "w", encoding="utf-8") as f:
                 f.write(activity_content)
-            with open(os.path.join(assets_dir, "contribution-calendar.svg"), "w", encoding="utf-8") as f:
+            with open(
+                os.path.join(assets_dir, "contribution-calendar.svg"), "w", encoding="utf-8"
+            ) as f:
                 f.write(heatmap_content)
             with open(os.path.join(assets_dir, "hero.svg"), "w", encoding="utf-8") as f:
                 f.write(hero_content)

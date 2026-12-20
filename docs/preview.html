@@ -3,225 +3,122 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GitHub Profile Preview — Harmit Kalal (@Harmitx7)</title>
+  <title>GitHub Profile Preview | Harmit Kalal (@Harmitx7)</title>
+  <meta name="description" content="Harmit Kalal’s GitHub profile in light and dark mode.">
   <style>
+/* Hallmark · shape: Index · genre: editorial · theme: brand · redesign: full
+ * paper: #F3F3F0 · accent: #244DFF · display: Instrument Serif · body: Geist · hero: Cover · nav: GitHub · footer: Colophon · signature: portrait and calendar in halftone
+ * axes: light/serif/blue · posture: full palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: R, composed separate narrow layouts for the biography and project descriptions */
+/* Hallmark · waive 44c · 492px cover at 880px · GitHub visitors can open tribunal-kit in the first screen. */
+/* Hallmark · waive 59 · 16px between images · The local preview follows the spacing of GitHub README paragraphs. */
+/* Hallmark · waive 77 · three linked project rows · Each repository has an independent link in the GitHub index. */
     :root {
       --bg: #0d1117;
-      --card-bg: #0d1117;
-      --border: #30363d;
-      --text: #c9d1d9;
-      --accent: #58a6ff;
+      --text: #f0f6fc;
+      --accent: #91b6ff;
+      --hover: #15266c;
+      --paper: #ffffff;
+      --ink: #151515;
+      --blue: #1d40ce;
+      --tint: #f3f3f0;
+      --font: system-ui, sans-serif;
     }
-    body.theme-light {
-      --bg: #f6f8fa;
-      --card-bg: #ffffff;
-      --border: #d0d7de;
-      --text: #24292f;
-      --accent: #0969da;
-    }
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      margin: 0;
-      padding: 32px 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transition: background-color 240ms ease, color 240ms ease;
-    }
-    .toolbar {
-      width: 100%;
-      max-width: 896px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 24px;
-      padding: 12px 18px;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      box-sizing: border-box;
-    }
-    .toolbar-title {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #2ea043;
-      box-shadow: 0 0 6px rgba(46, 160, 67, 0.6);
-    }
-    .theme-toggle-btn {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 6px 14px;
-      border-radius: 6px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .theme-toggle-btn:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-    .theme-toggle-btn:active {
-      transform: translateY(0) scale(0.98);
-    }
-    .container {
-      width: 100%;
-      max-width: 896px;
-      background-color: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 32px;
-      box-sizing: border-box;
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
-    }
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
-    img {
-      max-width: 100%;
-      box-sizing: border-box;
-      display: block;
-    }
-    p {
-      margin-top: 0;
-      margin-bottom: 16px;
-      line-height: 1.5;
-    }
-    .signature-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .signature-row a {
-      flex: 1;
-      display: block;
-    }
-    .signature-row img {
-      width: 100%;
-    }
+    html, body { overflow-x: clip; }
+    body.theme-light { --bg: var(--paper); --text: var(--ink); --accent: var(--blue); --hover: var(--tint); }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 var(--font); }
+    .toolbar, .container { max-width: 880px; margin: 0 auto; padding: 16px; }
+    .toolbar, footer { display: flex; align-items: center; gap: 16px; justify-content: space-between; flex-wrap: wrap; }
+    footer { justify-content: center; padding: 8px 0; }
+    .theme-toggle-btn { font: inherit; color: var(--text); background: var(--bg); padding: 8px 16px; border: 1px solid var(--accent); cursor: pointer; min-height: 44px; }
+    a { color: var(--accent); text-underline-offset: 4px; }
+    a:hover, button:hover { background: var(--hover); text-decoration-thickness: 2px; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    a:active, button:active { opacity: .8; }
+    button:disabled { cursor: default; opacity: .6; }
+    section { margin-bottom: 16px; }
+    section a, picture, img { display: block; width: 100%; }
+    section a:hover { outline: 2px solid var(--accent); outline-offset: 2px; }
+    footer a { display: inline-flex; min-height: 44px; align-items: center; }
   </style>
 </head>
 <body>
   <div class="toolbar">
-    <div class="toolbar-title">
-      <span class="status-dot"></span>
-      HARMITX7 EDITORIAL UI PREVIEW · 60FPS COMPOSITOR ENGINE
-    </div>
+    <div class="toolbar-title">Harmitx7 editorial UI preview / 60fps compositor engine</div>
     <button class="theme-toggle-btn" id="toggleTheme" onclick="toggleTheme()">
-      <span id="themeIcon">☀️</span> Switch to Light Mode
+      <span id="themeIcon">Switch to Light Mode</span>
     </button>
   </div>
-
-  <div class="container">
-    <div align="center">
-
-      <!-- 01. HERO / PERSONAL IDENTITY -->
-      <p align="center">
-        <a href="https://harmit.vercel.app">
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="../cards/hero-dark.svg">
-            <img id="imgHero" src="../cards/hero-dark.svg" width="100%" alt="Harmit Kalal — Fullstack Engineer &amp; Systems Architect" />
-          </picture>
-        </a>
-      </p>
-
-      <!-- 02. BLUE CONTRIBUTION CALENDAR -->
-      <p align="center">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="../cards/heatmap-dark.svg">
-          <img id="imgHeatmap" src="../cards/heatmap-dark.svg" width="100%" alt="Every day, in blue — 53-week GitHub contribution calendar" />
-        </picture>
-      </p>
-
-      <!-- 03. MONTHLY CONTRIBUTION STATISTICS -->
-      <p align="center">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="../cards/activity-dark.svg">
-          <img id="imgActivity" src="../cards/activity-dark.svg" width="100%" alt="The Last 12 Months on GitHub — Editorial monthly contribution chart and key cadence statistics" />
-        </picture>
-      </p>
-
-      <!-- 04. THREE SIGNATURE FEATURE CARDS -->
-      <div class="signature-row">
-        <a href="https://github.com/Harmitx7/tribunal-kit">
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="../cards/build-dark.svg">
-            <img id="imgBuild" src="../cards/build-dark.svg" alt="01 // BUILD — tribunal-kit" />
-          </picture>
-        </a>
-        <a href="https://github.com/Harmitx7/DeckReactor">
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="../cards/create-dark.svg">
-            <img id="imgCreate" src="../cards/create-dark.svg" alt="02 // CREATE — DeckReactor" />
-          </picture>
-        </a>
-        <a href="https://github.com/Harmitx7/ClashVision-v3.0-PCI-RL-Kaggle-Season18-Dataset">
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="../cards/explore-dark.svg">
-            <img id="imgExplore" src="../cards/explore-dark.svg" alt="03 // EXPLORE — ClashVision &amp; F1" />
-          </picture>
-        </a>
-      </div>
-
-      <!-- 05. FOOTER / COLOPHON -->
-      <p align="center">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="../cards/footer-dark.svg">
-          <img id="imgFooter" src="../cards/footer-dark.svg" width="100%" alt="Harmit Kalal — Colophon &amp; verification status" />
-        </picture>
-      </p>
-
-    </div>
-
-    <p align="center" style="margin-top: 24px; font-size: 13px;">
-      <a href="https://harmit.vercel.app">harmit.vercel.app</a> &nbsp;·&nbsp;
-      <a href="https://github.com/Harmitx7">github</a> &nbsp;·&nbsp;
-      <a href="https://linkedin.com/in/harmitkalal">linkedin</a> &nbsp;·&nbsp;
+  <main class="container">
+    <section><a href="https://harmit.vercel.app"><picture>
+    <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="../cards/hero-mobile-dark.svg">
+    <source media="(max-width: 767px)" srcset="../cards/hero-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="../cards/hero-dark.svg">
+    <img id="imgHero" src="../cards/hero-light.svg" width="100%" alt="Harmit Kalal — Fullstack Engineer &amp; Systems Architect. AI governance and deterministic software systems. Visit harmit.vercel.app.">
+  </picture></a></section>
+    <section><a href="https://github.com/Harmitx7/tribunal-kit"><picture>
+    <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="../cards/build-mobile-dark.svg">
+    <source media="(max-width: 767px)" srcset="../cards/build-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="../cards/build-dark.svg">
+    <img id="imgBuild" src="../cards/build-light.svg" width="100%" alt="01 // BUILD — tribunal-kit. Anti-hallucination governance for autonomous AI coding agents. TypeScript and Rust.">
+  </picture></a></section>
+    <section><a href="https://github.com/Harmitx7/DeckReactor"><picture>
+    <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="../cards/create-mobile-dark.svg">
+    <source media="(max-width: 767px)" srcset="../cards/create-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="../cards/create-dark.svg">
+    <img id="imgCreate" src="../cards/create-light.svg" width="100%" alt="02 // CREATE — DeckReactor. Dynamic canvases and generative visual tooling. React, SVG and Canvas.">
+  </picture></a></section>
+    <section><a href="https://github.com/Harmitx7/ClashVision-v3.0-PCI-RL-Kaggle-Season18-Dataset"><picture>
+    <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="../cards/explore-mobile-dark.svg">
+    <source media="(max-width: 767px)" srcset="../cards/explore-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="../cards/explore-dark.svg">
+    <img id="imgExplore" src="../cards/explore-light.svg" width="100%" alt="03 // EXPLORE — ClashVision &amp; F1. Tactical battle prediction and lap simulation. Python, PyTorch and DuckDB.">
+  </picture></a></section>
+    <section><picture>
+    <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="../cards/heatmap-mobile-dark.svg">
+    <source media="(max-width: 767px)" srcset="../cards/heatmap-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="../cards/heatmap-dark.svg">
+    <img id="imgHeatmap" src="../cards/heatmap-light.svg" width="100%" alt="Every day, in blue — 53-week GitHub contribution calendar">
+  </picture></section>
+    <section><picture>
+    <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="../cards/activity-mobile-dark.svg">
+    <source media="(max-width: 767px)" srcset="../cards/activity-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="../cards/activity-dark.svg">
+    <img id="imgActivity" src="../cards/activity-light.svg" width="100%" alt="The Last 12 Months on GitHub — Editorial monthly contribution chart and key cadence statistics">
+  </picture></section>
+    <section><picture>
+    <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="../cards/footer-mobile-dark.svg">
+    <source media="(max-width: 767px)" srcset="../cards/footer-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="../cards/footer-dark.svg">
+    <img id="imgFooter" src="../cards/footer-light.svg" width="100%" alt="Harmit Kalal — Colophon &amp; verification status">
+  </picture></section>
+    <footer>
+      <a href="https://harmit.vercel.app">harmit.vercel.app</a>
+      <a href="https://github.com/Harmitx7">github</a>
+      <a href="https://linkedin.com/in/harmitkalal">linkedin</a>
       <a href="mailto:harmitkalal7@gmail.com">email</a>
-    </p>
-  </div>
-
+    </footer>
+  </main>
   <script>
     let currentTheme = 'dark';
-    function toggleTheme() {
-      currentTheme = (currentTheme === 'dark') ? 'light' : 'dark';
-      document.body.className = (currentTheme === 'light') ? 'theme-light' : '';
-      
-      const icon = (currentTheme === 'light') ? '🌙' : '☀️';
-      const label = (currentTheme === 'light') ? 'Switch to Dark Mode' : 'Switch to Light Mode';
-      document.getElementById('themeIcon').textContent = icon;
-      document.getElementById('toggleTheme').innerHTML = `<span id="themeIcon">${icon}</span> ${label}`;
-
-      // Update explicit image elements for theme testing
-      const suffix = (currentTheme === 'light') ? '-light.svg' : '-dark.svg';
-      document.getElementById('imgHero').src = `../cards/hero${suffix}`;
-      document.getElementById('imgHeatmap').src = `../cards/heatmap${suffix}`;
-      document.getElementById('imgActivity').src = `../cards/activity${suffix}`;
-      document.getElementById('imgBuild').src = `../cards/build${suffix}`;
-      document.getElementById('imgCreate').src = `../cards/create${suffix}`;
-      document.getElementById('imgExplore').src = `../cards/explore${suffix}`;
-      document.getElementById('imgFooter').src = `../cards/footer${suffix}`;
+    function applyTheme() {
+      document.body.classList.toggle('theme-light', currentTheme === 'light');
+      document.getElementById('themeIcon').textContent =
+        currentTheme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode';
+      // Keep the narrow source in sync even if the OS prefers the other theme.
+      document.querySelectorAll('picture').forEach(picture => {
+        const img = picture.querySelector('img');
+        const path = img.getAttribute('src').replace(/-(light|dark)\.svg$/, '');
+        const sources = picture.querySelectorAll('source');
+        sources[0].srcset = sources[1].srcset = path + '-mobile-' + currentTheme + '.svg';
+        sources[2].srcset = img.src = path + '-' + currentTheme + '.svg';
+      });
     }
+    function toggleTheme() {
+      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+    }
+    applyTheme();
   </script>
 </body>
 </html>

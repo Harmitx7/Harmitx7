@@ -59,7 +59,7 @@
     <rect x="36" y="60" width="254" height="140" rx="10" fill="#FFFFFF" stroke="#E2E2DE" stroke-width="1"/>
     <!-- Top 3px Chromatic Bevel -->
     <rect x="36" y="60" width="254" height="3" rx="1.5" fill="#244DFF"/>
-    
+
     <text x="54" y="86" fill="#244DFF" class="mono" font-size="10" font-weight="600" letter-spacing="1.5">01 // BUILD</text>
     <text x="272" y="86" fill="#244DFF" class="sans" font-size="12" font-weight="600" text-anchor="end">→</text>
 
