@@ -36,7 +36,7 @@ from scripts.generate_contribution_calendar import (
 )
 from scripts.generate_hero import render_hero_svg
 from scripts.generate_monthly_activity import extract_monthly_data, render_monthly_activity_svg
-from scripts.maiolica import maker_mark, project_print
+from scripts.maiolica import maker_mark
 from scripts.profile_style import label, svg
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -620,7 +620,6 @@ def _project(theme, mobile, key, number, color, title, stack, lines):
       <g class="sheen" opacity="0" style="--i:{index};--start:{rail-band}px;--end:{width+80}px">
         <rect width="{band}" height="{height}" transform="skewX(-20)" fill="url(#gleam-{key})"/>
       </g></g>""",
-        project_print(index, key, color, rail, height, mobile),
         label(center, 88 if mobile else 83, number, 52 if mobile else 78, ink, "display", "middle"),
         label(
             center,

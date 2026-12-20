@@ -70,31 +70,6 @@ def finial(width: int, y: int) -> str:
     </g>"""
 
 
-def project_print(index: int, key: str, color: str, rail: int, height: int, mobile: bool) -> str:
-    """Three related stencils, cropped to the ends of the numbered rail."""
-    count = (8, 10, 12)[index]
-    scale = "0.91" if mobile else "1.33 .54"
-    crop = 4 if mobile else 2
-    ink = "cream" if index == 0 else "rail-ink"
-    return f"""<defs>
-      <g id="blade">
-        <path fill="currentColor" d="M0 0C-1-13-14-17-6-27Q-1-31 0-41Q1-31 6-27C14-17 1-13 0 0Z"/>
-        <path fill="var(--rail)" d="M0-8C-1-16-7-19 0-29C7-19 1-16 0-8"/>
-        <path fill="currentColor" d="M0-14Q-4-21 0-24Q4-21 0-14"/>
-        <circle cy="-44" r="1.6" fill="currentColor"/>
-      </g>
-      <g id="rose">{radial("blade", count)}
-        <circle r="9" fill="var(--rail)" stroke="currentColor" stroke-width="2"/>
-        <circle r="5" fill="currentColor"/>
-      </g>
-    </defs>
-    <g clip-path="url(#clip-{key})" aria-hidden="true"
-       style="color:var(--{ink});--rail:var(--{color})">
-      <use href="#rose" transform="translate({rail/2:g} -{crop}) scale({scale})" opacity=".75"/>
-      <use href="#rose" transform="translate({rail/2:g} {height+crop}) scale({scale})" opacity=".75"/>
-    </g>"""
-
-
 def maker_mark(mobile: bool) -> str:
     """Reuse the painted border petals for a small tile on the colophon."""
     placement = "translate(343 31) scale(.61)" if mobile else "translate(440 54)"

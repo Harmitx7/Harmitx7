@@ -14,28 +14,28 @@
 <div align="center"><img src="./assets/maiolica.svg" width="100%" height="16" align="right" alt=""></div>
 <div align="center">
   <a href="https://github.com/Harmitx7/tribunal-kit"><picture>
-    <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./cards/build-mobile-dark.svg?v=1797757212">
-    <source media="(max-width: 767px)" srcset="./cards/build-mobile-light.svg?v=1797757212">
-    <source media="(prefers-color-scheme: dark)" srcset="./cards/build-dark.svg?v=1797757212">
-    <img src="./cards/build-light.svg?v=1797757212" width="100%" alt="01 // BUILD — tribunal-kit. Anti-hallucination governance for autonomous AI coding agents. TypeScript and Rust.">
+    <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./cards/build-mobile-dark.svg?v=1797757881">
+    <source media="(max-width: 767px)" srcset="./cards/build-mobile-light.svg?v=1797757881">
+    <source media="(prefers-color-scheme: dark)" srcset="./cards/build-dark.svg?v=1797757881">
+    <img src="./cards/build-light.svg?v=1797757881" width="100%" alt="01 // BUILD — tribunal-kit. Anti-hallucination governance for autonomous AI coding agents. TypeScript and Rust.">
   </picture></a>
 </div>
 <div align="center"><img src="./assets/maiolica.svg" width="100%" height="16" align="right" alt=""></div>
 <div align="center">
   <a href="https://github.com/Harmitx7/DeckReactor"><picture>
-    <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./cards/create-mobile-dark.svg?v=1797757212">
-    <source media="(max-width: 767px)" srcset="./cards/create-mobile-light.svg?v=1797757212">
-    <source media="(prefers-color-scheme: dark)" srcset="./cards/create-dark.svg?v=1797757212">
-    <img src="./cards/create-light.svg?v=1797757212" width="100%" alt="02 // CREATE — DeckReactor. Dynamic canvases and generative visual tooling. React, SVG and Canvas.">
+    <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./cards/create-mobile-dark.svg?v=1797757881">
+    <source media="(max-width: 767px)" srcset="./cards/create-mobile-light.svg?v=1797757881">
+    <source media="(prefers-color-scheme: dark)" srcset="./cards/create-dark.svg?v=1797757881">
+    <img src="./cards/create-light.svg?v=1797757881" width="100%" alt="02 // CREATE — DeckReactor. Dynamic canvases and generative visual tooling. React, SVG and Canvas.">
   </picture></a>
 </div>
 <div align="center"><img src="./assets/maiolica.svg" width="100%" height="16" align="right" alt=""></div>
 <div align="center">
   <a href="https://github.com/Harmitx7/ClashVision-v3.0-PCI-RL-Kaggle-Season18-Dataset"><picture>
-    <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./cards/explore-mobile-dark.svg?v=1797757212">
-    <source media="(max-width: 767px)" srcset="./cards/explore-mobile-light.svg?v=1797757212">
-    <source media="(prefers-color-scheme: dark)" srcset="./cards/explore-dark.svg?v=1797757212">
-    <img src="./cards/explore-light.svg?v=1797757212" width="100%" alt="03 // EXPLORE — ClashVision &amp; F1. Tactical battle prediction and lap simulation. Python, PyTorch and DuckDB.">
+    <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./cards/explore-mobile-dark.svg?v=1797757881">
+    <source media="(max-width: 767px)" srcset="./cards/explore-mobile-light.svg?v=1797757881">
+    <source media="(prefers-color-scheme: dark)" srcset="./cards/explore-dark.svg?v=1797757881">
+    <img src="./cards/explore-light.svg?v=1797757881" width="100%" alt="03 // EXPLORE — ClashVision &amp; F1. Tactical battle prediction and lap simulation. Python, PyTorch and DuckDB.">
   </picture></a>
 </div>
 <div align="center"><img src="./assets/maiolica.svg" width="100%" height="16" align="right" alt=""></div>
