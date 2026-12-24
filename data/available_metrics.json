@@ -5,7 +5,7 @@
     "total_forks": 1,
     "total_followers": 7,
     "total_following": 4,
-    "total_code_bytes": 13186099,
+    "total_code_bytes": 15229900,
     "distinct_languages": 15,
     "recent_public_push_events": 11,
     "recent_public_commits_sampled": 11,
@@ -15,59 +15,59 @@
       "hours_coded_claimed": false,
       "zero_fabrication_enforced": true
     },
-    "last_calculated_utc": "2026-12-24T09:57:44Z"
+    "last_calculated_utc": "2026-12-24T18:29:18Z"
   },
   "language_distribution": {
-    "total_code_bytes": 13186099,
+    "total_code_bytes": 15229900,
     "distinct_languages_count": 15,
     "distribution": {
       "JavaScript": {
-        "bytes": 7495885,
-        "percentage": 56.85
+        "bytes": 9148214,
+        "percentage": 60.07
       },
       "Python": {
         "bytes": 3051773,
-        "percentage": 23.14
+        "percentage": 20.04
       },
       "TypeScript": {
         "bytes": 992137,
-        "percentage": 7.52
+        "percentage": 6.51
+      },
+      "Rust": {
+        "bytes": 716789,
+        "percentage": 4.71
       },
       "Java": {
         "bytes": 689191,
-        "percentage": 5.23
-      },
-      "Rust": {
-        "bytes": 325317,
-        "percentage": 2.47
+        "percentage": 4.53
       },
       "CSS": {
         "bytes": 262851,
-        "percentage": 1.99
+        "percentage": 1.73
       },
       "HTML": {
         "bytes": 217620,
-        "percentage": 1.65
+        "percentage": 1.43
       },
       "Kotlin": {
         "bytes": 83591,
-        "percentage": 0.63
+        "percentage": 0.55
       },
       "Shell": {
         "bytes": 34234,
-        "percentage": 0.26
+        "percentage": 0.22
       },
       "PHP": {
         "bytes": 17948,
-        "percentage": 0.14
+        "percentage": 0.12
       },
       "PowerShell": {
         "bytes": 8156,
-        "percentage": 0.06
+        "percentage": 0.05
       },
       "PLpgSQL": {
         "bytes": 4865,
-        "percentage": 0.04
+        "percentage": 0.03
       },
       "Batchfile": {
         "bytes": 1252,
@@ -87,8 +87,8 @@
     "JavaScript",
     "Python",
     "TypeScript",
-    "Java",
     "Rust",
+    "Java",
     "CSS"
   ]
 }
