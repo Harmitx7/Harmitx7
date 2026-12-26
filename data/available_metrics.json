@@ -7,15 +7,15 @@
     "total_following": 4,
     "total_code_bytes": 15229900,
     "distinct_languages": 15,
-    "recent_public_push_events": 10,
-    "recent_public_commits_sampled": 10,
+    "recent_public_push_events": 8,
+    "recent_public_commits_sampled": 8,
     "data_integrity_invariants": {
       "scope": "PUBLIC_REPOSITORIES_ONLY",
       "private_contributions_included": false,
       "hours_coded_claimed": false,
       "zero_fabrication_enforced": true
     },
-    "last_calculated_utc": "2026-12-26T00:58:59Z"
+    "last_calculated_utc": "2026-12-26T09:34:16Z"
   },
   "language_distribution": {
     "total_code_bytes": 15229900,
